@@ -2143,6 +2143,171 @@ th{background:#eef3f8;color:#34495e}td,th{border-bottom-color:#e4eaf2}
  .collection-hero .collection-main-animal{animation:none!important}
 }
 
+
+/* UI refresh 2026-12 — presentation only; keep learning and persistence logic intact */
+@media screen {
+:root{
+  --bg:#f3f6fc;--card:#fff;--green:#247b68;--green2:#185b4d;--blue:#365bd1;
+  --purple:#7352b5;--mint:#247b68;--line:#dfe5ef;--red:#bf4b4f;
+  --shadow:0 5px 22px rgba(38,54,90,.07);--radius:24px;
+  --ui-ink:#17263f;--ui-muted:#586780;--ui-blue:#365bd1;--ui-line:#dfe5ef;
+}
+body{color:var(--ui-ink);background:var(--bg);font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.55}
+header{padding:12px max(20px,calc((100vw - 1220px)/2));background:#fffffff5;gap:14px;border-bottom:1px solid var(--ui-line);box-shadow:0 2px 12px #23345508}
+.brand-home-link{color:var(--ui-ink);font-size:20px;letter-spacing:-.045em;gap:10px}
+.brand-home-link:hover{background:#eff3ff}
+.brand-home-link .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#365bd1,#6547ba);color:white;box-shadow:0 4px 10px #365bd128}
+.brand-home-link .brand-home-mark{background:#eef2fa;color:#485b83;font-size:11px}
+header>div{justify-content:flex-end;align-items:center}
+header .small{font-size:13px;min-height:42px;border-radius:12px;padding:9px 14px}
+header #teacherModeBtn{background:#eaf0ff;color:#2946a2;border:1px solid #d7e1ff}
+.home-direct{background:#fff!important;border:1px solid #d9e1ee!important;color:#415575!important}
+.home-direct:hover{background:#edf2ff!important}
+button{border-radius:13px;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+button:disabled{cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #7294ff;outline-offset:3px}
+.primary{background:var(--ui-blue);border-color:var(--ui-blue);color:#fff}
+.gray{background:#f2f5fa;color:#43536e;border-color:#dce3ef}
+main{padding:24px 22px 42px;max-width:1264px}
+body.home-screen-on main{max-width:1164px;padding-top:28px}
+.layout{grid-template-columns:292px minmax(0,1fr);gap:20px}
+.layout>section,.layout>aside{min-width:0}
+.card{border:1px solid var(--ui-line);padding:22px;background:#fff;border-radius:24px;box-shadow:var(--shadow)}
+.card .title{display:inline-block;background:none;color:var(--ui-ink);font-size:21px;letter-spacing:-.045em;border-radius:0;padding:0;margin:0 0 16px;font-weight:900}
+label{color:#354766}
+input:not([type=file]),select,textarea{border:1px solid #d4deeb;border-radius:12px;color:var(--ui-ink);min-height:44px;background:#fff}
+.muted{color:var(--ui-muted)}
+.student-manage,.student-pill,.summary-item{border:1px solid var(--ui-line);background:#f7f9fd}
+.student-pill.active{border:2px solid #365bd1;background:#edf2ff}
+.teacher-closed{background:none;border:1px solid var(--ui-line);color:var(--ui-muted);box-shadow:none;font-size:14px;font-weight:650}
+.collection-home{gap:20px}
+.collection-hero.learning-hero{isolation:isolate;background:linear-gradient(115deg,#213d99 0%,#365bd1 58%,#634db9 100%);padding:36px 40px;min-height:300px;border-radius:30px;box-shadow:0 12px 30px #365bd12b;gap:30px}
+.learning-hero::after{content:"";display:block;position:absolute;width:320px;height:320px;right:-60px;top:-95px;border:52px solid #ffffff12;border-radius:50%;transform:none;opacity:1;z-index:-1}
+.learning-hero .collection-eyebrow{display:inline-block;color:#fff;background:#ffffff20;border:1px solid #ffffff3d;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:0;margin-bottom:10px}
+.collection-hero h1{font-size:clamp(27px,3.6vw,45px);line-height:1.25;letter-spacing:-.055em;margin:0 0 12px;font-weight:900;word-break:keep-all}
+.learning-hero .learning-intro{font-size:17px;font-weight:550;line-height:1.7;color:#f3f5ff}
+.collection-hero .collection-main-animal.hangul-mascot{background:linear-gradient(155deg,#ffffff,#e9e8ff);border:1px solid #fff;min-width:220px;min-height:174px;padding:22px;color:#324bad!important;font-size:58px!important;letter-spacing:-.09em;border-radius:30px;text-shadow:none;box-shadow:0 12px 0 #182b794d,0 25px 35px #182b7925;filter:none;animation:none;transform:rotate(-7deg);position:relative;top:auto;right:auto;opacity:1}
+.learning-hero .collection-top-action{gap:12px;margin-top:24px!important}
+.learning-hero .collection-top-action button{border:1px solid #fff;background:#fff;color:#2947ac;font-size:19px;font-weight:850;min-height:62px;padding:14px 21px;box-shadow:0 5px 0 #203783;white-space:normal}
+.learning-hero .collection-top-action button:hover{background:#f1f4ff}
+.learning-hero .collection-top-action .home-confusion-go{background:#e7e2ff!important;color:#50348f!important;border:1px solid #f0edff!important;font-size:18px!important;box-shadow:0 5px 0 #362b76!important}
+.home-quick-switch{order:-1;border:1px solid var(--ui-line);border-radius:19px;box-shadow:var(--shadow);padding:14px 18px;gap:14px}
+.home-quick-switch .switch-title,.home-switch-field label{color:#354766}
+.home-switch-field select{background:#f7f9fd;border:1px solid #d4deeb;color:#273a58}
+.home-quick-switch .manage-mini{background:#eef2ff;border:1px solid #dce4fc;color:#3653aa;min-height:44px}
+.learning-steps{gap:14px}
+.learning-step{border:1px solid var(--ui-line);border-radius:20px;padding:20px;gap:14px;box-shadow:var(--shadow)}
+.learning-step .step-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:17px;background:#eaf0ff;font-size:30px}
+.learning-step:nth-child(2) .step-icon{background:#e3f5ee}
+.learning-step:nth-child(3) .step-icon{background:#fff2d8}
+.learning-step strong{font-size:17px;color:var(--ui-ink);letter-spacing:-.03em}
+.learning-step span:not(.step-icon){color:var(--ui-muted);font-size:13px;font-weight:550}
+.learning-reward-strip{border:1px solid #eadfc9;background:#fffaf0;border-radius:22px;padding:18px 22px}
+.learning-reward-strip .reward-title{color:#684c21}
+.learning-reward-strip button{border:1px solid #e5ce95;border-radius:12px;color:#684c21;min-height:44px}
+.collection-album{border:1px solid var(--ui-line);border-radius:22px}
+.collection-album>summary,.collection-album .collection-heading h2{color:var(--ui-ink)}
+.collection-empty{border-radius:22px;box-shadow:var(--shadow)}
+#lessonSelectCard .lesson-select-topbar{margin-bottom:22px;flex-wrap:wrap}
+#lessonSelectCard .lesson-select-topbar .title{margin-right:auto}
+#lessonSelectCard .enter-activity-top{font-size:16px;min-width:104px;min-height:46px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:7px;border-radius:16px;background:#f0f3fa;margin-bottom:20px}
+.tab{flex:1 1 auto;border:1px solid transparent;background:transparent;color:#4b5d79;min-height:45px;font-size:15px;padding:9px 12px}
+.tab.active{background:#365bd1;border-color:#365bd1;color:white;box-shadow:0 3px 8px #365bd12b}
+.lesson-list{gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.lesson{position:relative;padding:16px;border:1px solid #dbe3ef;border-radius:18px;box-shadow:0 3px 8px #263a5806;transition:border-color .15s,box-shadow .15s}
+.lesson:hover{border-color:#7893e6}
+.lesson.selected{background:#f0f4ff;border:2px solid #365bd1;padding:15px;box-shadow:0 3px 10px #365bd119}
+.lesson.selected::after{content:"✓";position:absolute;top:12px;right:12px;display:grid;place-items:center;background:#365bd1;color:white;width:24px;height:24px;border-radius:50%;font-weight:900}
+.lesson .badge{background:#e9eefc;color:#3b55a2;border-radius:8px;font-size:12px;padding:4px 9px}
+.lesson .tag,.activity-subtitle-top .tag{background:#edf1f7;color:#4e6080}
+.lesson-actions{gap:6px;margin-top:12px}
+.lesson-review-btn{border:1px solid #d9e2ef;color:#425776;border-radius:10px;font-size:12px;min-height:38px;padding:6px 9px}
+.lesson-review-btn.on{background:#fff3d7;color:#78500c;border-color:#e3c277}
+.review-basket{background:#f7f9fd;border:1px dashed #ccd8e9;border-radius:18px}
+.review-basket-title{color:#273a58}
+.confusion-panel{background:#f8f5ff;border:1px solid #e0d7f5;border-radius:22px}
+.confusion-heading h3{color:#50348f}
+.confusion-chip,.confusion-category{border-width:1px}
+.confusion-chip.on,.confusion-category.active,.confusion-start{background:#6946a4;color:white;border-color:#6946a4}
+body.activity-screen-on .layout{max-width:1060px}
+body.activity-screen-on #activityCard{padding:22px 24px;border-radius:24px}
+#activityModePanel{border:1px solid var(--ui-line);box-shadow:none;background:#f8faff;border-radius:18px}
+.mode-panel-top{gap:8px}
+.mode-panel-title{font-size:19px;color:var(--ui-ink)}
+.student-chip-line{background:#e9efff;border:1px solid #d7e1ff;color:#344da1}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px}
+.mode-tile{min-width:0;min-height:52px;padding:10px 9px;border:1px solid #d8e1ee;font-size:16px;color:#415575;border-radius:12px}
+.mode-tile.on{background:#365bd1;border-color:#365bd1;color:white}
+.mode-tile:disabled{background:#edf0f5}
+.mode-desc{font-size:14px;color:#54637d}
+.summary-item{border-radius:15px}
+.summary-item .num{color:#304da7}
+.progress{background:#e6ecf7;border:0;height:10px}
+.progress>.bar{background:#365bd1;border-radius:999px}
+#activityPanel .clean-stage,#activityPanel .cumulative-stage{border:1px solid var(--ui-line);border-radius:22px;box-shadow:none;background:#fff}
+.clean-prompt{color:var(--ui-ink);font-size:clamp(20px,3vw,26px);letter-spacing:-.035em}
+.clean-subprompt{color:var(--ui-muted)}
+.clean-soundbox{border-color:#d4def2;color:#3653aa;box-shadow:0 5px 15px #263a580b}
+.clean-replay{border-radius:12px;border:1px solid #d4deeb;color:#425776}
+.cumulative-card{border:1px solid #dbe4f3;background:#f6f8ff}
+.cumulative-seq{border:1px solid #d5dfef;box-shadow:0 5px 12px #263a580a}
+.cum-letter{color:#15233b}
+.review-length-btn{border:1px solid #d8e1ee;background:#fff;color:#425776}
+.review-length-btn.active{background:#365bd1;border-color:#365bd1;color:white}
+.collection-dock{border:1px solid #d4deeb;border-radius:17px;box-shadow:0 5px 22px #23345526;color:#354766}
+.collection-dock .dock-count{color:#586780}
+.collection-drawer-panel{background:#f5f7fc}
+.homework-dialog-box,.homework-landing-card{border:1px solid #d9e1ef;border-radius:24px;box-shadow:0 12px 40px #2334552b}
+.homework-dialog h2,.homework-landing-card h1{color:var(--ui-ink)}
+.homework-landing-card button{background:#365bd1;border-color:#365bd1}
+th{background:#edf2fa;color:#354766}td,th{border-bottom-color:#e3e9f2}
+#lessonSelectCard,#studentManagePanel,#activityCard{scroll-margin-top:90px}
+@media(max-width:940px){.layout{grid-template-columns:1fr}header{padding:10px 16px}main{padding:18px 16px 32px}}
+@media(max-width:720px){
+.collection-hero.learning-hero{padding:27px 24px;min-height:0;gap:16px}
+.collection-hero .collection-main-animal.hangul-mascot{min-width:110px;min-height:108px;font-size:34px!important;padding:10px;border-radius:21px}
+.learning-steps{grid-template-columns:1fr;gap:10px}.learning-step{padding:14px}
+.learning-step .step-icon{width:48px;height:48px;font-size:26px}
+}
+@media(max-width:550px){
+header{flex-wrap:wrap;gap:7px;position:static;padding:10px 12px}
+header>div{gap:6px!important;justify-content:flex-start}
+.brand-home-link{font-size:17px;gap:8px}
+.brand-home-link .logo{width:37px;height:37px;font-size:20px}
+header .small{font-size:12px;padding:8px 10px;min-height:40px}
+main,body.home-screen-on main{padding:14px 12px 28px}
+.collection-home{gap:14px}.collection-hero.learning-hero{display:block;padding:23px 18px;border-radius:23px}
+.collection-hero .collection-main-animal.hangul-mascot{display:none}
+.learning-hero .collection-eyebrow{font-size:11px;max-width:100%;overflow-wrap:anywhere}
+.collection-hero h1{font-size:27px}.learning-hero .learning-intro{font-size:15px}
+.learning-hero .collection-top-action{display:grid;grid-template-columns:1fr;gap:12px}
+.learning-hero .collection-top-action button,.learning-hero .collection-top-action .home-confusion-go{font-size:17px!important;min-height:54px;padding:11px 12px;white-space:normal}
+.home-quick-switch{padding:12px;gap:10px}.home-switch-field{flex-basis:100%}
+.learning-reward-strip{padding:14px}.learning-reward-strip button{width:100%}
+.card,body.activity-screen-on #activityCard{padding:14px;border-radius:18px}
+.card .title{font-size:19px}
+#lessonSelectCard .lesson-select-topbar{gap:7px}
+#lessonSelectCard .lesson-select-topbar .title{flex-basis:100%}
+.tabs{padding:5px;gap:5px}.tab{flex:1 1 29%;font-size:13px;padding:7px 6px}
+.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lesson{padding:11px}.lesson.selected{padding:10px}
+.lesson .badge{font-size:11px;max-width:calc(100% - 22px)}
+.lesson.selected::after{width:19px;height:19px;top:8px;right:8px;font-size:12px}
+.lesson-actions button{flex:1 1 100%;white-space:normal}
+.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mode-tile{min-height:48px;font-size:14px}
+.student-chip-line{margin-left:0;font-size:13px}
+body.activity-screen-on #activityPanel .clean-stage{padding:18px 10px}
+.clean-recognition .choices-pic{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clean-recognition .pic-card{min-height:140px;min-width:0}
+.clean-recognition .pic-card .emoji{font-size:56px}
+body.select-screen-on:not(.home-screen-on):not(.teacher-mode) main,body.activity-screen-on:not(.teacher-mode) main{padding-bottom:100px}
+}
+@media(max-width:350px){.lesson-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){button,.lesson{transition:none}}
+}
+
 </style>
 </head>
 <body>
@@ -2261,7 +2426,7 @@ th{background:#eef3f8;color:#34495e}td,th{border-bottom-color:#e4eaf2}
         <div class="lesson-select-topbar">
           <h2 class="title bluebg">1단계. 지도할 배움 고르기</h2>
           <button class="small home-direct" type="button" onclick="goHomeScreen()">⌂ 홈으로</button>
-          <button class="primary next-arrow-btn enter-activity-top" onclick="goActivityScreen()" title="선택한 음소로 활동 시작" aria-label="선택한 음소로 활동 시작">→</button>
+          <button class="primary next-arrow-btn enter-activity-top" onclick="goActivityScreen()" title="선택한 음소로 활동 시작" aria-label="선택한 음소로 활동 시작">활동 시작 →</button>
         </div>
         <div class="tabs">
           <button class="tab active" data-tab="vowels" onclick="setTab('vowels')">모음</button>
