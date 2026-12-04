@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>소리쏙쏙 음운인식 v88</title>
+<title>소리쏙쏙 음운인식 v89</title>
 <style>
   :root{
     --bg:#f3f8e8;
@@ -1966,11 +1966,188 @@ body.homework-active header .brand-home-link{pointer-events:none}
 .homework-review-settings label{margin:5px 0 5px}
 body.homework-active .review-settings{display:none!important}
 @media(max-width:480px){.review-length-btn{padding:9px 14px;min-width:63px}.cumulative-seq.length-4{gap:11px}.cum-letter{font-size:clamp(35px,9vw,48px)}}
+
+/* v89: Sori learning studio — presentation only, existing learning logic retained. */
+@media screen {
+:root {
+ --bg:#f4f6fb; --card:#fff; --green:#147d70; --green2:#11675e;
+ --blue:#315fb5; --purple:#7254bc; --mint:#147d70; --line:#dfe5ef;
+ --red:#c44b55; --yellow:#fff3d5; --radius:22px;
+ --shadow:0 4px 18px rgba(24,39,75,.065);
+ --sori-ink:#18283e; --sori-muted:#59677b; --sori-accent:#167e72;
+}
+body{color:var(--sori-ink);background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
+header{padding:14px max(20px,calc((100vw - 1160px)/2));background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);gap:12px;box-shadow:0 2px 12px #172b4310}
+.brand-home-link{font-size:20px;color:var(--sori-ink);font-weight:850;letter-spacing:-.045em;gap:11px}
+.brand-home-link .logo{background:#167e72;border-radius:15px;box-shadow:none;width:46px;height:46px;color:white;font-size:24px}
+.brand-home-link .brand-home-mark{background:#eef3f7;color:#536779;font-size:11px;letter-spacing:0}
+.brand-home-link:hover{background:#f2f6f8}
+header>div{justify-content:flex-end;align-items:center}
+header button.small,header .import-label{font-size:13px;padding:10px 13px;min-height:42px;white-space:nowrap}
+#teacherModeBtn{background:#e8f2ff;border-color:#cbdcf4;color:#224d91}
+main{max-width:1200px;padding:28px 20px 100px}
+.layout{gap:20px;grid-template-columns:270px minmax(0,1fr)}
+.layout>section,.layout>aside{min-width:0}
+.card{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:22px;padding:24px}
+.title{background:none!important;color:var(--sori-ink);border-radius:0;padding:0;margin:0 0 18px;font-size:21px;font-weight:850;letter-spacing:-.04em;line-height:1.4}
+.title::before{content:'';display:inline-block;width:5px;height:20px;vertical-align:-2px;background:#167e72;border-radius:4px;margin-right:9px}
+.title.purplebg::before{background:#7254bc}.title.bluebg::before{background:#315fb5}
+button{border:1px solid #ccd8e6;color:#29445b;border-radius:12px;min-height:44px;font-weight:750;transition:background .15s,border-color .15s,box-shadow .15s}
+button:hover{transform:none;box-shadow:0 3px 10px #213b6217}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #4379d4;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+button.primary,button.blue,button.purple,button.mint,button.red{border-color:transparent;color:#fff}
+button.primary{background:#167e72}button.blue{background:#315fb5}button.purple{background:#7254bc}button.mint{background:#147d70}button.red{background:#c44b55}
+button.gray,.import-label{background:#f1f4f8;border:1px solid #dce3ed;color:#46576c}
+.home-direct{background:#fff!important;color:#40566d!important;border:1px solid #d5deeb!important}
+.home-direct:hover{background:#edf4fa!important}
+label{color:#394c63;font-weight:750}
+input,select,textarea{border:1px solid #ccd7e5;border-radius:11px;min-height:44px;color:#20344c}
+.muted{color:var(--sori-muted)}
+.student-manage,.student-pill,.teacher-closed{background:#f7f9fc;border-color:var(--line);color:#344a62;box-shadow:none}
+.student-pill.active{background:#e7f5f1;border-color:#167e72}
+.collection-home{gap:18px}
+.collection-hero.learning-hero{background:linear-gradient(118deg,#173552 0%,#214e69 54%,#167e72 100%);padding:40px 42px;min-height:300px;border-radius:26px;box-shadow:0 12px 32px #182b4720;isolation:isolate}
+.learning-hero::after{content:' ';width:390px;height:390px;border:56px solid #ffffff0b;border-radius:50%;top:-95px;right:-95px;transform:none;z-index:-1}
+.learning-hero .collection-eyebrow{color:#b9e8db;font-size:14px;font-weight:750;letter-spacing:.035em;margin-bottom:12px}
+.learning-hero h1{font-size:clamp(28px,4vw,44px);font-weight:850;letter-spacing:-.055em;line-height:1.3;margin:0 0 12px;word-break:keep-all}
+.learning-hero .learning-intro{font-size:17px;font-weight:500;color:#deecf0;line-height:1.7}
+.learning-hero .collection-top-action{gap:12px;margin-top:26px!important}
+.learning-hero .collection-top-action button{min-height:60px;background:#c8f4dd;border:1px solid #c8f4dd;color:#144539;font-size:19px;font-weight:850;box-shadow:none;border-radius:14px;padding:14px 20px}
+.learning-hero .collection-top-action button:hover{background:#e0fbed}
+.learning-hero .collection-top-action .home-confusion-go{background:#ffffff15!important;color:#fff!important;border:1px solid #ffffff65!important;box-shadow:none!important;font-size:17px!important}
+.learning-hero .collection-top-action .home-confusion-go:hover{background:#ffffff25!important}
+.learning-hero .hangul-mascot{position:relative;min-width:206px;min-height:172px;opacity:1;background:#f0fcf5;color:#145e55!important;border:1px solid #ffffff90;border-radius:26px;letter-spacing:-.09em;text-shadow:none;box-shadow:8px 10px 0 #0b283746;transform:rotate(7deg);animation:none!important;filter:none;font-size:58px!important;margin:0 16px}
+.learning-hero .hangul-mascot::before{content:'한글 소리';position:absolute;top:12px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.03em;color:#487d70;font-weight:750}
+.learning-hero .hangul-mascot::after{content:'●  ●  ●';position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#8fcdb6;font-size:11px;letter-spacing:7px}
+.home-quick-switch{padding:18px 22px;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);gap:16px}
+.home-quick-switch .switch-title,.home-switch-field label{color:#34495e;font-weight:800}
+.home-switch-field select{border:1px solid #d4dfec;background:#f7f9fc;color:#243f57;font-weight:700}
+.home-quick-switch .manage-mini{background:#edf3ff;color:#315b9a;border-color:#d9e5f8;min-height:44px}
+.learning-steps{gap:14px}
+.learning-step{padding:22px 18px;min-height:104px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);gap:14px}
+.learning-step .step-icon{display:grid;place-items:center;width:54px;height:54px;background:#e6f5f1;border-radius:17px;font-size:29px}
+.learning-step:nth-child(2) .step-icon{background:#edf1ff}
+.learning-step:nth-child(3) .step-icon{background:#fff3d7}
+.learning-step strong{color:#233c51;font-size:16px;font-weight:850}
+.learning-step span{color:#59677b;font-size:13px;font-weight:550}
+.learning-reward-strip{background:#fff;border:1px solid #e9dfc9;box-shadow:var(--shadow);padding:20px 24px;border-radius:19px}
+.learning-reward-strip .reward-art{display:grid;place-items:center;background:#fff4df;width:64px;height:64px;border-radius:20px;font-size:42px}
+.learning-reward-strip .reward-title{color:#3e3440;font-size:19px;font-weight:850}
+.learning-reward-strip .reward-note{color:#6b6571;font-weight:600}
+.learning-reward-strip button{color:#79561f;background:#fff9ea;border:1px solid #e4d3a9}
+.collection-album{border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.collection-album>summary{color:#344a62;font-size:18px;font-weight:800;padding:19px 23px}
+.collection-album .collection-section{background:#f8fafc;border-color:var(--line)}
+.collection-section,.collection-progress-card,.drawer-section{border-color:var(--line)}
+.collection-empty{border:1px solid var(--line);color:#34495e;padding:35px 20px}
+.collection-empty button{background:#167e72;border-color:#167e72;color:#fff}
+.collection-dock{background:white;border:1px solid #cfdce9;color:#34495e;box-shadow:0 8px 24px #20355025;border-radius:17px}
+.collection-drawer-panel{background:#f5f7fb}
+.lesson-select-topbar{align-items:center;gap:10px}
+.tabs{background:#f1f4f8;border:1px solid #e4e9f0;border-radius:15px;padding:6px;gap:6px;margin-bottom:20px}
+.tab{background:transparent;border:1px solid transparent;color:#51647a;padding:10px 13px;font-weight:750;min-height:43px}
+.tab.active{background:white;color:#146e64;border-color:#d6e7e3;box-shadow:0 2px 5px #1f3b4f10}
+.lesson-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:13px}
+.lesson{border:1px solid #dce4ef;border-radius:17px;padding:17px;box-shadow:0 2px 6px #172b4310;min-height:130px}
+.lesson:hover{border-color:#6ea9a2;box-shadow:0 3px 10px #167e7215}
+.lesson.selected{background:#edf9f5;border:2px solid #167e72;padding:16px;box-shadow:0 0 0 2px #167e7210}
+.lesson .badge{background:#edf2fa;color:#435d85;font-size:12px;padding:4px 10px;font-weight:750}
+.lesson.selected .badge{background:#d8f1e7;color:#146459}
+.tag{background:#f0f3f7;color:#58687a;font-weight:650}
+.lesson-review-btn{border:1px solid #dce4ee;color:#455b72;min-height:36px;padding:6px 10px;font-weight:700}
+.lesson-review-btn.on{background:#fff2d3;border-color:#e6ca8a;color:#79521c}
+.next-arrow-btn{width:auto!important;min-width:54px;min-height:48px;border-radius:12px!important}
+.review-basket{background:#f7f9fc;border:1px solid #dce4ee;border-radius:17px;padding:18px}
+.confusion-panel{background:#f9f7ff;border:1px solid #e1d9f3;border-radius:20px;padding:22px}
+.confusion-heading h3{color:#5a4194;font-size:21px}
+.confusion-start{background:#6847a5;border-radius:13px}
+.confusion-chip,.confusion-category{border-width:1px}
+.confusion-chip.on,.confusion-category.active{background:#6847a5;color:#fff;border-color:#6847a5}
+body.activity-screen-on .layout{max-width:1040px}
+body.activity-screen-on #activityCard{padding:24px;border-radius:24px}
+.activity-mode-panel{background:#f8fafc;border:1px solid #e0e6ef;border-radius:18px;box-shadow:none;padding:17px}
+.mode-panel-title{color:#263e56;font-weight:850}
+.mode-grid{gap:8px}
+.mode-tile{background:#fff;border:1px solid #d9e2ee;border-radius:12px;color:#3f536a;font-weight:750;min-height:48px}
+.mode-tile.on{background:#167e72;color:white;border-color:#167e72}
+.mode-desc{color:#536679}
+.summary-grid{gap:12px}
+.summary-item{background:#f8fafc;border:1px solid #e0e6ef;border-radius:15px;padding:13px}
+.summary-item .num{font-size:28px;color:#167e72;font-variant-numeric:tabular-nums}
+.progress{height:10px;background:#e4ebf0;border:0}
+.progress .bar{background:#167e72;transition:width .25s}
+.clean-stage,.cumulative-stage,.assess-shell{border:1px solid #e0e6ef;border-radius:22px;box-shadow:none;background:#fff}
+.clean-prompt,.question{color:#1e3249;font-weight:850}
+.clean-subprompt{color:#59677b}
+.clean-soundbox,.clean-judge,.clean-recognition .pic-card{border:2px solid #dce4ef;border-radius:19px;box-shadow:0 3px 10px #1d304a0a}
+.clean-judge.correct{background:#eaf8ef;border-color:#33965f}.clean-judge.wrong{background:#fff0ee;border-color:#c44b55}
+.cumulative-card,.assess-big-box{border:1px solid #dce6ef;background:#f5f8fc;border-radius:22px}
+.cumulative-seq{border:1px solid #e0e6ef;box-shadow:0 4px 15px #1d304a0b}
+.cum-letter{color:#172c42}
+.teacher-correct,.assess-correct{background:#e8f7ee;color:#20643d;border:2px solid #5da77a}
+.teacher-wrong,.assess-wrong{background:#fff0ee;color:#a43c43;border:2px solid #d78286}
+.review-group-btn.active,.review-length-btn.active,.assess-action.on{background:#167e72;border-color:#167e72}
+.assess-ready{border:1px solid #dbe6f2;background:#f5f9ff}
+.assess-begin{background:#315fb5!important}
+.assessment-record-panel,.assessment-record-item{border-color:var(--line);background:#f8fafc}
+.scroll{border-color:var(--line)}
+th{background:#eef3f8;color:#34495e}td,th{border-bottom-color:#e4eaf2}
+.homework-dialog-box,.homework-landing-card{border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 45px #15284235}
+.homework-dialog .homework-detail,.homework-assignment-strip{background:#edf8f5;border-color:#d1e8df}
+.homework-dialog label{color:#34495e}
+}
+@media screen and (max-width:940px){
+ .layout{grid-template-columns:1fr}
+ header{position:static;padding:12px 16px}
+ main{padding:20px 16px 90px}
+ .collection-hero.learning-hero{padding:30px 28px}
+ .learning-hero .hangul-mascot{min-width:150px;min-height:140px;font-size:44px!important;margin:0 4px}
+ .learning-step{padding:16px 13px}
+}
+@media screen and (max-width:650px){
+ header{flex-wrap:wrap;gap:8px}
+ header>div{justify-content:flex-start;gap:6px!important}
+ .brand-home-link{font-size:17px}
+ .brand-home-link .logo{width:38px;height:38px}
+ header button.small,header .import-label{min-height:40px;font-size:12px;padding:8px 10px}
+ main{padding:14px 12px 90px}
+ .card,body.activity-screen-on #activityCard{padding:16px;border-radius:18px}
+ .collection-hero.learning-hero{display:block;min-height:0;padding:26px 19px;border-radius:22px}
+ .learning-hero h1{font-size:28px;max-width:100%}
+ .learning-hero .collection-eyebrow{font-size:12px;max-width:100%}
+ .learning-hero .learning-intro{font-size:15px}
+ .learning-hero .hangul-mascot{display:none}
+ .learning-hero .collection-top-action{display:grid;grid-template-columns:1fr;width:100%;gap:10px;margin-top:20px!important}
+ .learning-hero .collection-top-action button{min-height:56px;font-size:17px;padding:12px 10px;white-space:normal}
+ .learning-hero .collection-top-action .home-confusion-go{font-size:16px!important}
+ .home-quick-switch{padding:15px;gap:10px}
+ .learning-steps{grid-template-columns:1fr;gap:9px}
+ .learning-step{min-height:78px;padding:12px 14px}
+ .learning-step .step-icon{width:44px;height:44px;font-size:24px}
+ .learning-reward-strip{padding:15px;gap:12px}
+ .learning-reward-strip button{width:100%}
+ .collection-album>summary{padding:15px;font-size:16px}
+ .tabs{gap:5px;padding:5px}
+ .tab{font-size:14px;padding:9px 11px}
+ .confusion-panel{padding:15px}
+ .activity-mode-panel{padding:12px}
+ .mode-tile{font-size:14px}
+ .clean-judge-row,.teacher-check-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .teacher-check-row button{font-size:20px;min-height:65px}
+ .global-feedback{font-size:clamp(21px,6vw,36px);white-space:normal;padding:14px 20px}
+}
+@media screen and (prefers-reduced-motion:reduce){
+ button,.progress .bar{transition:none}
+ .collection-hero .collection-main-animal{animation:none!important}
+}
+
 </style>
 </head>
 <body>
 <header>
-  <button type="button" class="brand brand-home-link" onclick="goHomeScreen()" title="소리쏙쏙 학습 홈으로" aria-label="학습 홈으로 돌아가기"><div class="logo">쏙</div><span>소리쏙쏙 음운인식 v86</span><span class="brand-home-mark">⌂ 홈</span></button>
+  <button type="button" class="brand brand-home-link" onclick="goHomeScreen()" title="소리쏙쏙 학습 홈으로" aria-label="학습 홈으로 돌아가기"><div class="logo">쏙</div><span>소리쏙쏙 음운인식</span><span class="brand-home-mark">⌂ 홈</span></button>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <button class="small home-direct" type="button" onclick="goHomeScreen()" title="학습 홈으로 돌아가기">🏠 홈으로</button>
     <button class="small mint" id="teacherModeBtn" onclick="toggleTeacherMode()" aria-expanded="false">교사·학생 등록 및 관리</button>
