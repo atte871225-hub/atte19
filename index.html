@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>소리쏙쏙 음운인식 v89</title>
+<title>소리쏙쏙 음운인식 v90</title>
 <style>
   :root{
     --bg:#f3f8e8;
@@ -2385,6 +2385,36 @@ body.home-screen-on main{max-width:1160px}
 @media(max-width:550px){.collection-hero.learning-hero{display:grid;grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:12px}.pet-hero-art{grid-row:1;width:110px;justify-self:center;padding:0 7px;transform:none}.pet-hero-art .pet-preview-art{width:90px}.pet-hero-art .pet-preview-name{font-size:12px}.collection-hero h1{font-size:25px}.pet-studio{padding:15px;border-radius:20px}.pet-studio-heading h2{font-size:20px}.pet-count{font-size:10px;padding:5px 8px}.pet-options{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.pet-option{min-height:86px}.pet-option .pet-svg{width:49px;height:49px}.collection-drawer-panel .pet-studio-heading h2{font-size:18px}.collect-card .collect-art{width:70px;height:68px}.collect-card .collect-art .pet-svg{width:65px;height:65px}.collection-home{gap:14px}}
 }
 
+
+/* v90 — warm storybook and photo studio */
+@media screen {
+:root{--bg:#f9f6ef;--card:#fffdfa;--ui-ink:#354238;--ui-muted:#677169;--ui-blue:#357d69;--ui-line:#e9e3d7;--green:#357d69;--green2:#245d4b;--blue:#527cb4;--mint:#357d69;--purple:#8b6bae;--line:#e9e3d7}
+body{background:#f9f6ef;color:#354238}header{background:#fffdfa;border-color:#e9e3d7}
+.brand-home-link{color:#365447}.brand-home-link .logo{background:#43846e;box-shadow:0 3px 0 #2b6250}
+header #teacherModeBtn,.home-quick-switch .manage-mini{background:#ecf3e8;color:#42664d;border-color:#dce8d8}
+.home-quick-switch{border-color:#e9e3d7;background:#fffdfa}.home-switch-field select{background:#fffefa;border-color:#e8e1d5;color:#365447}
+.collection-hero.learning-hero{background:#f3e8ce;border:1px solid #eaddbd;padding:32px 36px;box-shadow:none;color:#344a42}
+.learning-hero::after{background:#fff5da;opacity:.6}.learning-hero .collection-eyebrow{background:#fff9e9;color:#786340;border-color:#e7d8b9}
+.collection-hero h1{color:#345747;font-size:clamp(29px,3.8vw,43px);letter-spacing:-.06em}.learning-hero .learning-intro{color:#606e5e;font-weight:600}
+.learning-hero .collection-top-action button{background:#357d69;border-color:#357d69;color:white;box-shadow:0 4px 0 #265d4e}.learning-hero .collection-top-action button:hover{background:#2e6c5c}
+.learning-hero .collection-top-action .home-confusion-go{background:#fffaf0!important;color:#775b94!important;border-color:#dbcee9!important;box-shadow:0 4px 0 #d9cbe3!important}
+.pet-hero-art{background:#fff9e6;border:2px solid #fffdf4;transform:rotate(-5deg);box-shadow:0 6px 0 #e8d8b8,0 16px 23px #846b3311}.pet-hero-art .pet-preview-name{color:#627757}
+.learning-step{background:#fffdfa;border-color:#e9e3d7}.learning-step .step-icon{background:#e6efdf}
+.pet-studio{background:#fffdfa;border-color:#e7dfd3;box-shadow:none}.pet-kicker{color:#8a795c}.pet-studio-heading h2,.pet-controls h3{color:#3a594a}.pet-studio-heading p,.pet-tip{color:#6d7468}.pet-count{background:#edf3e6;color:#486b53}
+.pet-photo{background:#f6eedc;border-color:#eadfc8;min-height:340px;padding:28px 15px 15px;gap:5px}.pet-photo::after,.pet-photo .pet-spark{display:none}.pet-photo-label{background:#fffdf5;color:#796b4f;z-index:2}
+.pet-scene-frame{width:min(100%,284px);aspect-ratio:1;border:6px solid #fffefa;border-radius:25px;box-shadow:0 6px 15px #8b714a1a;overflow:hidden}.pet-scene-svg{display:block;width:100%;height:auto}
+.pet-preview-name{color:#385c48}.pet-worn{color:#6c755f}.pet-option{background:#fffefa;color:#52624e;border-color:#e4ded0}.pet-option.chosen{border:2px solid #579179;background:#edf4e6;box-shadow:0 2px 0 #d8e7ce;color:#365d47}.pet-option small{color:#35654d}.pet-empty{background:#f5f6ed;border-color:#dce4d2;color:#637359}
+.pet-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pet-scene-btn{display:flex;flex-direction:column;gap:5px;align-items:center;padding:6px;background:#fffefa;border:1px solid #e1dbcf;color:#5d6556;font-size:13px;min-width:0;min-height:66px}.pet-scene-btn span{display:block;width:100%;height:30px;border-radius:7px}.pet-scene-btn.chosen{background:#edf4e6;border:2px solid #579179;padding:5px;color:#365d47}
+.pet-photo-save{width:100%;margin-top:10px;background:#357d69;color:#fff;border:1px solid #357d69;min-height:46px}.pet-clear{color:#5d6556;border-color:#e1dbcf}
+.learning-reward-strip{background:#ecf3e6;border-color:#d8e6d3}.collection-album{border-color:#e7dfd3;background:#fffdfa;box-shadow:none}.collection-album>summary,.collection-heading h2,.drawer-heading h2{color:#385c48}
+.collect-card{background:#fffdfa;border-color:#e7dfd3}.collect-card.newest{background:#edf4e6;border-color:#9abe9c}.collect-card .collect-name{color:#4a6252}
+.collection-drawer-panel{background:#f9f6ef}.collection-drawer-panel .pet-photo{min-height:250px}.collection-drawer-panel .pet-scene-frame{width:min(100%,220px)}
+.collection-unlock-box{border-color:#e9d3a3;background:#fffdf5}.collection-unlock-box h2{color:#385c48}.collection-unlock-box button{background:#357d69;border-color:#357d69}.collection-unlock-box button.gray{background:#fff;color:#52624e;border-color:#e1dbcf}
+.card,.activity-mode-panel{background:#fffdfa;border-color:#e7dfd3}.tabs{background:#eeece3}.tab.active,.mode-tile.on,.review-length-btn.active{background:#357d69;border-color:#357d69;color:white}.lesson.selected{background:#edf4e6;border-color:#579179}.lesson.selected::after{background:#357d69}.lesson .badge,.student-chip-line{background:#e8f1df;color:#42664d;border-color:#dce8d8}#activityModePanel{background:#f7f7ef;border-color:#e8e4d9}.summary-item{background:#f5f6ed;border-color:#e5e8d9}.summary-item .num{color:#357d69}.progress>.bar{background:#579179}
+@media(max-width:720px){.collection-hero.learning-hero{padding:24px;gap:15px}.pet-photo{min-height:290px}.pet-scene-frame{width:min(100%,250px)}}
+@media(max-width:550px){.collection-hero.learning-hero{padding:20px 17px}.pet-hero-art{width:135px}.pet-hero-art .pet-preview-art{width:115px}.collection-hero h1{font-size:27px}.pet-scene-frame{width:min(100%,225px)}.pet-photo{min-height:280px}.pet-studio{padding:14px}}
+}
+
 </style>
 </head>
 <body>
@@ -2944,7 +2974,7 @@ function petIllustration(name, equipped=[]) {
     let pos=["리본","모자","왕관"].includes(n)?[70,28,.60]:n==="보석"?[83,139,.34]:["마법봉","로켓"].includes(n)?[139,119,.53]:[5,137,.53];
     return `<g transform="translate(${pos[0]} ${pos[1]}) scale(${pos[2]})">${petItemShape(n)}</g>`;
   }).join("");
-  return `<svg class="pet-svg" viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="100" cy="190" rx="66" ry="9" fill="#6b5685" opacity=".13"/>${rear}${itemBack}${e(100,153,47,37,c)}${e(100,158,30,24,b)}${limbs}${ears}${e(100,104,62,52,c)}${face}${extra}${e(63,125,10,5,"#ed9dad",'opacity=".68"')}${e(137,125,10,5,"#ed9dad",'opacity=".68"')}${eye}${mouth}${itemFront}</svg>`;
+  return `<svg class="pet-svg" viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="100" cy="190" rx="66" ry="9" fill="#6b5685" opacity=".13"/>${rear}${itemBack}${e(100,153,47,37,c)}${e(100,158,30,24,b)}${limbs}${ears}${e(100,104,62,52,c)}${e(83,80,30,13,"#fff",'opacity=".17" transform="rotate(-13 83 80)"')}${face}${extra}${e(63,125,10,5,"#ed9dad",'opacity=".68"')}${e(137,125,10,5,"#ed9dad",'opacity=".68"')}${eye}${mouth}${itemFront}</svg>`;
 }
 
 function petItemShape(name){
@@ -3000,11 +3030,43 @@ function petPreview(student,g){
   return `<div class="pet-preview-art">${petIllustration(w.animal,w.items)}</div><div class="pet-preview-name">${safeHTML(w.animal)}</div>`;
 }
 
+
+const PET_SCENES=[
+ {name:"꽃길",sky:"#fff0d5",hill:"#bbd9a9",ground:"#dfebc8"},
+ {name:"밤하늘",sky:"#e2e0f7",hill:"#aaa5d8",ground:"#c9c6ea"},
+ {name:"바닷가",sky:"#d9f1f3",hill:"#8fcdd5",ground:"#f5e5be"}
+];
+function petSceneIndex(st){return Number.isInteger(st?.petSceneV2)&&PET_SCENES[st.petSceneV2]?st.petSceneV2:0;}
+function petPhotoSVG(st,g){
+ const w=petWardrobe(st,g),i=petSceneIndex(st),t=PET_SCENES[i];
+ const art=petIllustration(w.animal,w.items).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+ const sky=i===1?'<circle cx="253" cy="53" r="28" fill="#fff1b0"/><circle cx="265" cy="43" r="24" fill="'+t.sky+'"/><g fill="#fffaf0"><path d="M45 39l3 10 10 3-10 3-3 10-3-10-10-3 10-3z M101 76l2 6 6 2-6 2-2 6-2-6-6-2 6-2z M280 108l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="166" cy="29" r="3"/><circle cx="215" cy="105" r="3"/></g>':'<circle cx="253" cy="53" r="30" fill="#ffdb87"/><g fill="#fffdf5"><ellipse cx="58" cy="56" rx="35" ry="13"/><ellipse cx="48" cy="46" rx="20" ry="17"/><ellipse cx="77" cy="50" rx="21" ry="14"/></g>';
+ const ground=i===2?'<path d="M0 175Q75 160 160 175T320 175V270H0Z" fill="'+t.hill+'"/><path d="M0 225Q67 199 144 220T320 214V320H0Z" fill="'+t.ground+'"/><path d="M0 214Q67 188 144 209T320 203" fill="none" stroke="#fff9ee" stroke-width="5"/><path d="M27 283l8-12 8 12 13 3-10 8 1 12-12-6-12 6 1-12-10-8z" fill="#efa995"/>':'<path d="M0 217Q77 155 150 217T320 199V320H0Z" fill="'+t.hill+'"/><path d="M0 261Q75 214 153 255T320 246V320H0Z" fill="'+t.ground+'"/>'+(i===0?'<g stroke="#67936a" stroke-width="3" stroke-linecap="round"><path d="M35 296v-23m0 14-7-5m7 4 8-7M282 278v-22m0 13-9-5"/></g><g fill="#e8a2ad"><circle cx="35" cy="271" r="8"/><circle cx="282" cy="254" r="8"/></g><g fill="#ffe6a3"><circle cx="35" cy="271" r="3"/><circle cx="282" cy="254" r="3"/></g>':'');
+ return '<svg class="pet-scene-svg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+safeHTML(w.animal)+' 착용샷"><rect width="320" height="320" fill="'+t.sky+'"/>'+sky+ground+'<g transform="translate(43 53) scale(1.17)">'+art+'</g><rect x="8" y="8" width="304" height="304" rx="21" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/></svg>';
+}
+function selectPetScene(i){
+ const st=getStudent();if(!st||!PET_SCENES[i])return;
+ st.petSceneV2=i;if(!homeworkActive)saveData();
+ const panel=document.getElementById("collectionDrawerPanel"),top=panel?.scrollTop||0;
+ renderAnimalHome();renderGrowthPanel();if(panel)panel.scrollTop=top;
+}
+function savePetPhoto(){
+ const st=getStudent();if(!st)return;
+ const svg=petPhotoSVG(st,getGrowthInfo(st)).replace('viewBox="0 0 320 320"','width="960" height="960" viewBox="0 0 320 320"');
+ const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+ const img=new Image();
+ img.onload=()=>{try{const canvas=document.createElement("canvas");canvas.width=960;canvas.height=960;canvas.getContext("2d").drawImage(img,0,0);canvas.toBlob(blob=>{if(!blob)return;const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="소리쏙쏙_나의동물.png";a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);},"image/png");}catch(e){alert("사진을 저장하지 못했어요.");}finally{URL.revokeObjectURL(url);}};
+ img.onerror=()=>{URL.revokeObjectURL(url);alert("사진을 저장하지 못했어요.");};img.src=url;
+}
+function petSceneControls(st){
+ return '<div class="pet-scenes" aria-label="착용샷 배경 선택">'+PET_SCENES.map((t,i)=>'<button type="button" class="pet-scene-btn '+(petSceneIndex(st)===i?'chosen':'')+'" aria-pressed="'+(petSceneIndex(st)===i)+'" onclick="selectPetScene('+i+')"><span style="background:'+t.sky+';border-bottom:8px solid '+t.ground+'"></span>'+t.name+'</button>').join('')+'</div><button type="button" class="pet-photo-save" onclick="savePetPhoto()">📷 착용샷 저장</button>';
+}
+
 function renderPetStudio(student,g){
   const w=petWardrobe(student,g);
   const animalButtons=ANIMAL_COLLECTION.map((a,i)=>g.animals.includes(a)?`<button class="pet-option ${a.name===w.animal?'chosen':''}" type="button" aria-pressed="${a.name===w.animal}" onclick="setPetWardrobe('animal',${i})">${petArt(a)}<span>${safeHTML(a.name)}</span></button>`:"").join("");
   const itemButtons=ITEM_COLLECTION.map((a,i)=>g.items.includes(a)?`<button class="pet-option ${w.items.includes(a.name)?'chosen':''}" type="button" aria-pressed="${w.items.includes(a.name)}" onclick="setPetWardrobe('item',${i})">${petArt(a)}<span>${safeHTML(a.name)}</span>${w.items.includes(a.name)?'<small>착용 중</small>':''}</button>`:"").join("");
-  return `<section class="pet-studio" aria-label="나만의 동물 꾸미기"><div class="pet-studio-heading"><div><span class="pet-kicker">MY LITTLE FRIEND</span><h2>나만의 동물 꾸미기</h2><p>모은 아이템으로 친구를 꾸며 봐요!</p></div><span class="pet-count">소장 ${g.animals.length+g.items.length} / 24</span></div><div class="pet-studio-grid"><div class="pet-photo"><span class="pet-photo-label">오늘의 착용샷</span><span class="pet-spark one">✦</span><span class="pet-spark two">✧</span>${petPreview(student,g)}<div class="pet-worn">${w.items.length?w.items.map(safeHTML).join(" · "):"아직 착용한 아이템이 없어요"}</div></div><div class="pet-controls"><h3>1. 동물 친구 고르기</h3><div class="pet-options">${animalButtons}</div><h3>2. 아이템 착용하기</h3>${itemButtons?`<div class="pet-options">${itemButtons}</div><button type="button" class="pet-clear" onclick="setPetWardrobe('clear',0)">모두 벗기기</button>`:`<div class="pet-empty">아직 아이템이 없어요. 정답을 5개씩 맞히며 선물을 모아 보세요!</div>`}<p class="pet-tip">아이템을 한 번 더 누르면 벗겨져요. 같은 위치의 아이템은 바꿔 착용할 수 있어요.</p></div></div></section>`;
+  return `<section class="pet-studio" aria-label="나만의 동물 꾸미기"><div class="pet-studio-heading"><div><span class="pet-kicker">MY LITTLE FRIEND</span><h2>나만의 동물 꾸미기</h2><p>모은 아이템으로 친구를 꾸며 봐요!</p></div><span class="pet-count">소장 ${g.animals.length+g.items.length} / 24</span></div><div class="pet-studio-grid"><div class="pet-photo"><span class="pet-photo-label">오늘의 착용샷</span><span class="pet-spark one">✦</span><span class="pet-spark two">✧</span><div class="pet-scene-frame">${petPhotoSVG(student,g)}</div><div class="pet-preview-name">${safeHTML(w.animal)}</div><div class="pet-worn">${w.items.length?w.items.map(safeHTML).join(" · "):"아직 착용한 아이템이 없어요"}</div></div><div class="pet-controls"><h3>1. 동물 친구 고르기</h3><div class="pet-options">${animalButtons}</div><h3>2. 아이템 착용하기</h3>${itemButtons?`<div class="pet-options">${itemButtons}</div><button type="button" class="pet-clear" onclick="setPetWardrobe('clear',0)">모두 벗기기</button>`:`<div class="pet-empty">아직 아이템이 없어요. 정답을 5개씩 맞히며 선물을 모아 보세요!</div>`}<p class="pet-tip">아이템을 한 번 더 누르면 벗겨져요. 같은 위치의 아이템은 바꿔 착용할 수 있어요.</p><h3>3. 착용샷 배경 고르기</h3>${petSceneControls(student)}</div></div></section>`;
 }
 
 function collectionCard(obj,earned,newest=false){
@@ -3049,9 +3111,9 @@ function renderAnimalHome(){
   container.innerHTML=`<div class="collection-home">
     <div class="collection-hero learning-hero">
       <div><div class="collection-eyebrow">🎧 ${safeHTML(teacher?.name||'우리 반')} · 듣고 찾고 합치는 재미있는 공부</div>
-        <h1>${friendly} 함께하는<br>소리쏙쏙 음운인식 활동!</h1>
-        <p class="learning-intro">소리를 듣고, 찾고, 합치고, 나누면서<br>차근차근 글자 읽기 실력을 키워요.</p>
-        <div class="collection-top-action"><button type="button" onclick="goLessonSelectScreen()">📚 음소 고르고 공부 시작! →</button><button type="button" class="home-confusion-go" onclick="goConfusionSelectScreen()">🎯 혼동하는 글자 집중 연습</button></div>
+        <h1>${label}, 오늘도<br>소리 탐험을 떠나요!</h1>
+        <p class="learning-intro">소리를 듣고 읽으며<br>나만의 동물 친구와 함께 자라요.</p>
+        <div class="collection-top-action"><button type="button" onclick="goLessonSelectScreen()">공부 시작하기 →</button><button type="button" class="home-confusion-go" onclick="goConfusionSelectScreen()">헷갈리는 글자 연습</button></div>
       </div><div class="pet-hero-art" aria-hidden="true">${petPreview(student,g)}</div>
     </div>
     ${renderHomeQuickSwitch()}
@@ -3152,7 +3214,7 @@ function showGrowthLevelUp(student, before, after){
       <h2>🎉 새 보상 획득!</h2><div class="unlocked-art">${petArt(reward)}</div>
       <p>${safeHTML(student.name)}의 ${safeHTML(reward.name)} 수집 성공!</p>
       <p style="font-size:14px">${unlocked.length>1?'새 보상 '+unlocked.length+'개를 얻었어요!':'동물 도감에서 확인해 보세요!'}</p>
-      <button type="button" onclick="this.closest('.collection-unlock-overlay').remove()">신난다! ✨</button>
+      <button type="button" onclick="this.closest('.collection-unlock-overlay').remove();openCollectionDrawer()">꾸미러 가기</button> <button class="gray" type="button" onclick="this.closest('.collection-unlock-overlay').remove()">계속 공부하기</button>
     </div>`;
   overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
   document.body.appendChild(overlay);
