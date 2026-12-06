@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>소리쏙쏙 음운인식 v93</title>
+<title>소리쏙쏙 음운인식 v94</title>
 <style>
   :root{
     --bg:#f3f8e8;
@@ -3095,8 +3095,38 @@ function strawberryBowV93(){
  '<g fill="#fff0f5" opacity=".85"><circle cx="17" cy="39" r="1.8"/><circle cx="27" cy="48" r="1.8"/><circle cx="18" cy="57" r="1.8"/><circle cx="83" cy="39" r="1.8"/><circle cx="73" cy="48" r="1.8"/><circle cx="82" cy="57" r="1.8"/></g></g>';
 }
 
+
+/* v94: naturally proportioned, smooth chick — no faux fur texture. */
+function sunnyChickV94(equipped=[]){
+ const id="sunny94_"+(sunnyChickV94.serial=(sunnyChickV94.serial||0)+1);
+ const u=n=>"url(#"+id+n+")";
+ const gradient=(n,a,b,c)=>'<radialGradient id="'+id+n+'" cx="32%" cy="22%" r="85%"><stop offset="0%" stop-color="'+a+'"/><stop offset="60%" stop-color="'+b+'"/><stop offset="100%" stop-color="'+c+'"/></radialGradient>';
+ const defs='<defs>'+gradient("head","#fff2a0","#ffdb62","#f1bf42")+gradient("body","#fff2a0","#ffdc68","#edb742")+gradient("wing","#ffeb91","#fbd05b","#eab242")+gradient("orange","#ffd398","#ffae51","#ed893b")+'</defs>';
+ const back=equipped.filter(n=>n==="가방"||n==="풍선").map(n=>n==="가방"?'<g transform="translate(127 111) scale(.66)">'+petItemShape(n)+'</g>':'<g transform="translate(145 7) scale(.54)">'+petItemShape(n)+'</g>').join("");
+ const front=equipped.filter(n=>n!=="가방"&&n!=="풍선").map(n=>{
+   const pos=n==="리본"?"translate(133 43) rotate(18) scale(.48) translate(-50 -50)":n==="모자"?"translate(70 5) scale(.60)":n==="왕관"?"translate(74 0) scale(.52)":n==="보석"?"translate(86 111) scale(.28)":n==="마법봉"||n==="로켓"?"translate(143 111) scale(.52)":"translate(4 143) scale(.52)";
+   return '<g transform="'+pos+'">'+petItemShape(n)+'</g>';
+ }).join("");
+ const eye=x=>'<ellipse cx="'+x+'" cy="77" rx="6.8" ry="8.5" fill="#3a2e2c"/><circle cx="'+(x-2)+'" cy="74" r="2.5" fill="#fff"/>';
+ // Head width 100, body width 112; no feather-pattern overlay.
+ return '<svg class="pet-svg" viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+
+ '<ellipse cx="100" cy="190" rx="59" ry="6" fill="#3a3140" opacity=".10"/>'+back+
+ '<path d="M72 168Q66 177 57 183Q53 189 64 190H88Q95 188 92 182L89 169Z" fill="'+u("orange")+'"/><path d="M111 169L108 182Q105 188 112 190H136Q147 189 143 183Q134 177 128 168Z" fill="'+u("orange")+'"/>'+
+ '<path d="M100 91C68 91 46 115 44 143C42 167 61 181 100 182C139 181 158 167 156 143C154 115 132 91 100 91Z" fill="'+u("body")+'"/>'+
+ '<path d="M62 117C50 110 33 120 30 135C27 149 40 164 52 163C62 163 68 151 68 139C68 130 66 121 62 117Z" fill="'+u("wing")+'"/>'+
+ '<path d="M138 117C150 110 167 120 170 135C173 149 160 164 148 163C138 163 132 151 132 139C132 130 134 121 138 117Z" fill="'+u("wing")+'"/>'+
+ '<ellipse cx="100" cy="149" rx="27" ry="24" fill="#fff1a4" opacity=".36"/>'+
+ '<path d="M90 27Q84 17 91 14Q98 11 103 22Q109 12 116 17Q120 22 111 28Z" fill="#ffdc69"/>'+
+ '<path d="M100 24C71 24 50 44 50 73C50 100 69 116 100 116C131 116 150 100 150 73C150 44 129 24 100 24Z" fill="'+u("head")+'"/>'+
+ '<path d="M64 56Q73 38 91 35" stroke="#fff7ca" stroke-width="4" stroke-linecap="round" fill="none" opacity=".62"/>'+
+ '<ellipse cx="65" cy="88" rx="10" ry="5.5" fill="#f7a09a" opacity=".62"/><ellipse cx="135" cy="88" rx="10" ry="5.5" fill="#f7a09a" opacity=".62"/>'+
+ eye(80)+eye(120)+
+ '<path d="M92 91Q100 87 108 91Q106 99 100 100Q94 99 92 91Z" fill="#e9903b"/><path d="M91 91Q100 83 109 91Q105 94 100 94Q95 94 91 91Z" fill="'+u("orange")+'"/>'+
+ front+'</svg>';
+}
+
 function petIllustration(name, equipped=[]) {
-  if(name==='병아리')return mochiChickV93(equipped);
+  if(name==='병아리')return sunnyChickV94(equipped);
   const animals={
     "병아리":["#ffd56c","#ffe9a4","#e8a53c"],"토끼":["#f5e9ed","#fff9f7","#db9fb6"],"곰":["#bf8c68","#f4d6ac","#9b654d"],"여우":["#f49a57","#fff0d8","#c97138"],"판다":["#f9f8ee","#ffffff","#45485a"],"개구리":["#92ce8a","#d9efac","#549a68"],"펭귄":["#677e9a","#fff7ea","#45576e"],"사자":["#f4c36d","#ffe5a9","#cf8248"],"유니콘":["#f2e7fa","#fff8ff","#ba95e4"],"용":["#a2d9c5","#ecf5b9","#62a994"],"돌고래":["#91c7e9","#e5f4fc","#5797c8"],"나비":["#f3b2d9","#fff0c8","#a68cdb"]
   };
