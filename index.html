@@ -2308,6 +2308,83 @@ body.select-screen-on:not(.home-screen-on):not(.teacher-mode) main,body.activity
 @media(prefers-reduced-motion:reduce){button,.lesson{transition:none}}
 }
 
+
+/* Little Friends — illustrated collection and cohesive learning interface */
+@media screen {
+:root{--bg:#f7f5fb;--card:#fff;--green:#36856c;--green2:#25634e;--blue:#6657bf;--purple:#8a65bd;--mint:#36856c;--line:#e9e3f0;--shadow:0 5px 20px #5144750a;--ui-ink:#302b48;--ui-muted:#675f7b;--ui-blue:#6555b7;--ui-line:#e6e0ef}
+body{background:#f7f5fb;color:#302b48}header{background:#fff;border-bottom:1px solid #e9e3f0;box-shadow:none}
+.brand-home-link{color:#40365d}.brand-home-link .logo{background:#7561c5;box-shadow:0 4px 0 #57469e}
+header #teacherModeBtn,.home-quick-switch .manage-mini{background:#f0ebfa;border-color:#e3daf6;color:#5e49a0}
+body.home-screen-on main{max-width:1160px}
+.collection-home{gap:22px}
+.collection-hero.learning-hero{background:#eee8fc;color:#302b48;border:1px solid #e2d8f8;box-shadow:none;min-height:300px;padding:35px 38px;gap:24px}
+.learning-hero::after{width:350px;height:350px;background:#fff9;border:0;top:-160px;right:-100px;opacity:.6}
+.learning-hero .collection-eyebrow{color:#6750a8;background:#fff;border:1px solid #e0d6f4;font-weight:750}
+.collection-hero h1{color:#3f335d;line-height:1.25;font-weight:900}
+.learning-hero .learning-intro{color:#625775;font-weight:600}
+.learning-hero .collection-top-action button{background:#6754ba;color:white;border:1px solid #6754ba;box-shadow:0 5px 0 #4e3d96;font-size:18px}
+.learning-hero .collection-top-action button:hover{background:#5642aa}
+.learning-hero .collection-top-action .home-confusion-go{background:#fff!important;color:#64509f!important;border:1px solid #d9cdf0!important;box-shadow:0 5px 0 #d6c9ee!important}
+.pet-hero-art{width:250px;flex:0 0 250px;position:relative;z-index:1;display:grid;place-items:center;background:#ffffff80;border:2px solid #ffffffa0;border-radius:50% 50% 44% 44%;padding:6px 15px 12px;transform:rotate(-4deg)}
+.pet-hero-art>.pet-svg,.pet-hero-art .pet-preview-art{width:100%;max-width:230px}
+.pet-hero-art .pet-preview-name{font-size:15px;color:#65529e}
+.pet-svg{display:block;width:100%;height:auto;max-height:100%;overflow:visible}
+.home-quick-switch{box-shadow:none;border-color:#e6e0ef}
+.learning-steps{gap:12px}.learning-step{box-shadow:none;border-color:#e6e0ef;padding:17px}
+.learning-step .step-icon{background:#eee8fc}.learning-step:nth-child(2) .step-icon{background:#e2f2eb}.learning-step:nth-child(3) .step-icon{background:#fff1d9}
+.pet-studio{border:1px solid #e7deee;border-radius:26px;background:#fff;padding:25px;box-shadow:0 4px 18px #5144750a}
+.pet-studio-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}
+.pet-kicker{font-size:10px;letter-spacing:.15em;font-weight:850;color:#8c75bd}
+.pet-studio-heading h2{font-size:24px;color:#44365f;letter-spacing:-.04em;margin:2px 0 3px;line-height:1.3}
+.pet-studio-heading p{margin:0;font-size:14px;color:#746982}
+.pet-count{color:#6c55a4;background:#f3edfc;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.pet-studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px}
+.pet-photo{min-height:300px;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 50% 45%,#fffcf2 0%,#f1eafa 72%);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 16px;gap:2px;border:1px solid #eee4f7}
+.pet-photo::after{content:"";position:absolute;z-index:-1;inset:auto -10% -15px;height:27%;background:#e6dbf3;border-radius:50% 50% 0 0}
+.pet-photo-label{position:absolute;top:12px;left:12px;font-size:12px;font-weight:800;color:#78629e;background:#fff9;padding:5px 11px;border-radius:999px}
+.pet-preview-art{width:min(100%,245px);aspect-ratio:1/1.025}
+.pet-preview-name{color:#4a3c68;font-size:22px;font-weight:900;letter-spacing:-.04em}
+.pet-worn{font-size:12px;color:#685a83;text-align:center;font-weight:700}
+.pet-spark{position:absolute;font-size:33px;color:#c7a1e5;line-height:1}.pet-spark.one{right:13%;top:18%}.pet-spark.two{left:11%;top:47%;color:#e5b567}
+.pet-controls{min-width:0}.pet-controls h3{font-size:16px;color:#43375f;margin:0 0 9px;letter-spacing:-.03em}.pet-controls h3:not(:first-child){margin-top:18px}
+.pet-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(77px,1fr));gap:8px;max-height:230px;overflow:auto;padding:3px}
+.pet-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:95px;background:#fcfafd;border:1px solid #e4daed;border-radius:15px;color:#5c4b74;padding:7px 5px;font-size:13px;line-height:1.25}
+.pet-option .pet-svg{width:58px;height:57px}.pet-option .item-svg{padding:4px}
+.pet-option.chosen{border:2px solid #8868cc;background:#f0e9fc;color:#6044a0;padding:6px 4px;box-shadow:0 2px 0 #dfd1f3}
+.pet-option small{font-size:10px;color:#684aa5}.pet-empty{border:1px dashed #dcd1ef;background:#faf7ff;color:#6f6087;border-radius:12px;padding:14px;font-size:14px;line-height:1.6}
+.pet-clear{font-size:12px;border:1px solid #ded6eb;background:#fff;color:#695783;margin-top:8px;padding:7px 11px}
+.pet-tip{font-size:12px;color:#766c85;margin:9px 0 0}
+.collect-card{background:#fffcff;border:1px solid #e8dff0;border-radius:18px;box-shadow:none;min-height:140px}
+.collect-card .collect-art{width:95px;height:88px;display:grid;place-items:center;margin:0 auto}
+.collect-card .collect-art .pet-svg{width:88px;height:88px}.collection-item-grid .collect-art .pet-svg{width:62px;height:62px}
+.collect-card.locked .collect-art{opacity:.55;filter:none}
+.pet-unknown{font-size:45px;color:#b5a9c5;font-weight:850}
+.collect-card.newest{border-color:#af91e0;background:#f7f0ff}
+.collect-card .collect-name{color:#554566}.collect-card .collect-caption{color:#756583}
+.learning-reward-strip{background:#fff9ed;border-color:#f0e2c8}
+.reward-art,.drawer-animal{width:72px;height:72px;flex:0 0 72px}
+.dock-art,.mini-icons .animal{width:48px;height:48px;flex:0 0 48px}
+.collection-unlock-box{border:3px solid #e8d6f9;border-radius:26px;box-shadow:0 18px 60px #32274e40}
+.collection-unlock-box h2{color:#6852a2}.collection-unlock-box .unlocked-art{width:160px;height:160px;margin:0 auto}
+.collection-unlock-box button{background:#6754ba;border-color:#6754ba}
+.collection-drawer-panel{background:#f7f5fb}.collection-drawer-panel .pet-studio{padding:16px;margin-bottom:14px}
+.collection-drawer-panel .pet-studio-grid{grid-template-columns:1fr;gap:14px}
+.collection-drawer-panel .pet-photo{min-height:230px;padding:18px 12px 12px}
+.collection-drawer-panel .pet-preview-art{width:172px}.collection-drawer-panel .pet-studio-heading h2{font-size:20px}
+.collection-drawer-panel .pet-options{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.collection-drawer-panel .pet-studio-heading{margin-bottom:12px}
+.collection-drawer-panel .collect-art{width:65px;height:65px}
+.collection-drawer-panel .collect-art .pet-svg{width:65px;height:65px}
+.card,.activity-mode-panel{border-color:#e7e0ef;box-shadow:none}
+.tabs{background:#f2edf9}.tab.active,.mode-tile.on,.review-length-btn.active{background:#6754ba;border-color:#6754ba;box-shadow:none}
+.lesson.selected{background:#f3eefb;border-color:#8067c8}.lesson.selected::after{background:#8067c8}
+.lesson .badge,.student-chip-line{background:#f0eafa;color:#654ca3;border-color:#e3d8f5}
+#activityModePanel{background:#faf8fd;border-color:#e7e0ef}
+.progress>.bar{background:#9277d6}.summary-item .num{color:#6b50ad}
+@media(max-width:720px){.pet-studio-grid{grid-template-columns:1fr}.pet-photo{min-height:230px}.pet-preview-art{width:185px}.pet-hero-art{width:160px;flex-basis:160px}.pet-hero-art .pet-preview-art{width:100%}}
+@media(max-width:550px){.collection-hero.learning-hero{display:grid;grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:12px}.pet-hero-art{grid-row:1;width:110px;justify-self:center;padding:0 7px;transform:none}.pet-hero-art .pet-preview-art{width:90px}.pet-hero-art .pet-preview-name{font-size:12px}.collection-hero h1{font-size:25px}.pet-studio{padding:15px;border-radius:20px}.pet-studio-heading h2{font-size:20px}.pet-count{font-size:10px;padding:5px 8px}.pet-options{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.pet-option{min-height:86px}.pet-option .pet-svg{width:49px;height:49px}.collection-drawer-panel .pet-studio-heading h2{font-size:18px}.collect-card .collect-art{width:70px;height:68px}.collect-card .collect-art .pet-svg{width:65px;height:65px}.collection-home{gap:14px}}
+}
+
 </style>
 </head>
 <body>
@@ -2820,9 +2897,119 @@ function getGrowthInfo(student){
           level:Math.floor(exp/12),
           stage:{emoji:animals.at(-1)?.emoji||"🐥",name:animals.at(-1)?.name||"병아리"}};
 }
+function petIllustration(name, equipped=[]) {
+  const animals={
+    "병아리":["#ffd56c","#ffe9a4","#e8a53c"],"토끼":["#f5e9ed","#fff9f7","#db9fb6"],"곰":["#bf8c68","#f4d6ac","#9b654d"],"여우":["#f49a57","#fff0d8","#c97138"],"판다":["#f9f8ee","#ffffff","#45485a"],"개구리":["#92ce8a","#d9efac","#549a68"],"펭귄":["#677e9a","#fff7ea","#45576e"],"사자":["#f4c36d","#ffe5a9","#cf8248"],"유니콘":["#f2e7fa","#fff8ff","#ba95e4"],"용":["#a2d9c5","#ecf5b9","#62a994"],"돌고래":["#91c7e9","#e5f4fc","#5797c8"],"나비":["#f3b2d9","#fff0c8","#a68cdb"]
+  };
+  const [c,b,d]=animals[name]||animals["병아리"];
+  const e=(x,y,rx,ry,fill,extra="")=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${extra}/>`;
+  const p=(path,fill,extra="")=>`<path d="${path}" fill="${fill}" ${extra}/>`;
+  let rear="",ears="",face="",extra="",limbs="";
+  if(name==="토끼"||name==="유니콘"){
+    ears=e(69,48,17,35,c,'transform="rotate(-17 69 48)"')+e(69,46,8,25,"#eeb9cf",'transform="rotate(-17 69 46)"')+e(132,48,17,35,c,'transform="rotate(17 132 48)"')+e(132,46,8,25,"#eeb9cf",'transform="rotate(17 132 46)"');
+    if(name==="유니콘") extra=p("M90 63 L100 18 Q104 14 108 22 L117 65Z","#ffe193")+p("M89 69 Q105 42 130 66 Q109 64 104 82Z","#c8a2eb")+p("M118 69 Q145 61 148 94 Q130 78 118 81Z","#f2a9c9");
+  } else if(name==="곰"||name==="판다"||name==="사자"){
+    const ec=name==="판다"?d:c;
+    if(name==="사자") rear=p("M48 49 Q99 21 152 49 Q175 60 168 90 Q190 120 165 148 Q157 174 125 171 Q98 191 70 171 Q35 179 30 146 Q7 120 31 89 Q26 60 48 49Z",d);
+    ears=e(54,67,23,23,ec)+e(146,67,23,23,ec)+e(54,67,12,12,name==="판다"?"#66697a":b)+e(146,67,12,12,name==="판다"?"#66697a":b);
+    if(name==="판다")face=e(73,106,17,23,d,'transform="rotate(22 73 106)"')+e(127,106,17,23,d,'transform="rotate(-22 127 106)"');
+  } else if(name==="여우"||name==="용"){
+    ears=p("M41 84 Q24 49 35 28 Q66 42 82 74Z",c)+p("M118 74 Q134 42 165 28 Q176 49 159 84Z",c)+p("M45 68 L40 42 L66 70Z",b)+p("M134 70 L160 42 L155 68Z",b);
+    if(name==="여우"){rear=p("M138 166 Q186 164 190 125 Q201 169 169 193 Q150 200 135 184Z",c)+p("M182 147 Q193 136 190 125 Q201 169 178 180Z",b);face=p("M43 111 Q65 108 100 139 Q135 108 157 111 Q154 148 100 153 Q46 148 43 111Z",b);}
+    else{rear=p("M68 138 Q17 108 15 145 Q21 171 65 169 M132 138 Q183 108 185 145 Q179 171 135 169Z","#78baa8");extra=p("M92 57 L99 35 L108 57 L119 43 L124 67Z","#f5d17e");}
+  } else if(name==="개구리"){
+    ears=e(61,67,25,26,c)+e(139,67,25,26,c);
+    face=e(61,70,17,17,"#f5fae6")+e(139,70,17,17,"#f5fae6");
+  } else if(name==="병아리"){
+    extra=p("M88 60 Q72 41 91 40 Q102 38 103 53 Q114 34 125 46 Q126 60 110 66Z",c);
+  } else if(name==="펭귄"){
+    face=p("M100 85 Q74 63 53 91 Q27 142 100 156 Q173 142 147 91 Q126 63 100 85Z",b);
+  } else if(name==="돌고래"){
+    rear=p("M142 160 Q173 162 183 142 Q189 163 178 175 Q193 180 196 192 Q172 196 156 181Z",d);
+    extra=p("M75 67 Q88 30 120 50 L119 75Z",d);
+    face=p("M42 126 Q51 111 79 115 L119 117 Q143 121 157 141 Q127 157 83 154 Q44 151 42 126Z",b);
+  } else if(name==="나비"){
+    rear=p("M79 112 Q19 39 11 90 Q4 124 56 146 Q14 150 30 178 Q53 202 94 160 M121 112 Q181 39 189 90 Q196 124 144 146 Q186 150 170 178 Q147 202 106 160Z",d)+e(39,96,15,23,"#f8d7f0",'transform="rotate(-29 39 96)"')+e(161,96,15,23,"#f8d7f0",'transform="rotate(29 161 96)"')+e(50,168,14,10,"#ffdbed")+e(150,168,14,10,"#ffdbed");
+    ears=p("M83 75 Q80 46 62 40 M117 75 Q120 46 138 40","none",`stroke="${d}" stroke-width="6" stroke-linecap="round"`)+e(62,40,7,7,d)+e(138,40,7,7,d);
+  }
+  const foot=name==="병아리"||name==="펭귄"?"#edaa57":d;
+  limbs=e(75,183,21,10,foot)+e(125,183,21,10,foot)+e(53,149,15,25,c,'transform="rotate(28 53 149)"')+e(147,149,15,25,c,'transform="rotate(-28 147 149)"');
+  const eyes=name==="개구리"?[61,139,70]:[77,123,109];
+  const eyeFill=name==="판다"?"#fff9ed":"#3a354b";
+  const eye=e(eyes[0],eyes[2],6.3,9,eyeFill)+e(eyes[1],eyes[2],6.3,9,eyeFill)+e(eyes[0]-2,eyes[2]-3,2,2.5,name==="판다"?"#48485a":"#fff")+e(eyes[1]-2,eyes[2]-3,2,2.5,name==="판다"?"#48485a":"#fff");
+  let mouth=name==="병아리"||name==="펭귄"?p("M90 123 Q100 117 110 123 L100 133Z","#ec9e4c"):p("M95 119 Q100 115 105 119 L100 124Z","#82546b")+p("M90 130 Q95 135 100 130 Q105 135 110 130","none",'stroke="#654e5c" stroke-width="2.5" stroke-linecap="round"');
+  if(name==="개구리")mouth=p("M87 113 Q100 126 113 113","none",'stroke="#476953" stroke-width="3" stroke-linecap="round"');
+  const itemBack=equipped.filter(n=>n==="가방"||n==="풍선").map(n=>n==="가방"?`<g transform="translate(125 119) scale(.60)">${petItemShape(n)}</g>`:`<g transform="translate(142 10) scale(.58)">${petItemShape(n)}</g>`).join("");
+  const itemFront=equipped.filter(n=>n!=="가방"&&n!=="풍선").map(n=>{
+    let pos=["리본","모자","왕관"].includes(n)?[70,28,.60]:n==="보석"?[83,139,.34]:["마법봉","로켓"].includes(n)?[139,119,.53]:[5,137,.53];
+    return `<g transform="translate(${pos[0]} ${pos[1]}) scale(${pos[2]})">${petItemShape(n)}</g>`;
+  }).join("");
+  return `<svg class="pet-svg" viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="100" cy="190" rx="66" ry="9" fill="#6b5685" opacity=".13"/>${rear}${itemBack}${e(100,153,47,37,c)}${e(100,158,30,24,b)}${limbs}${ears}${e(100,104,62,52,c)}${face}${extra}${e(63,125,10,5,"#ed9dad",'opacity=".68"')}${e(137,125,10,5,"#ed9dad",'opacity=".68"')}${eye}${mouth}${itemFront}</svg>`;
+}
+
+function petItemShape(name){
+  const map={
+    "리본":'<path d="M47 45 Q10 9 8 35 Q1 76 47 58 M53 45 Q90 9 92 35 Q99 76 53 58" fill="#eb83ae" stroke="#c85b8e" stroke-width="4"/><rect x="42" y="42" width="16" height="20" rx="7" fill="#f8b4ce"/><path d="M45 60L25 84 43 77 50 91 55 61 70 84 77 75 58 60" fill="#db699b"/>',
+    "모자":'<path d="M17 61 Q13 18 53 17 Q85 17 87 60Z" fill="#7c9de9" stroke="#5976bd" stroke-width="4"/><path d="M53 19 Q40 33 41 59" fill="none" stroke="#b9ccff" stroke-width="4"/><path d="M47 61 Q91 53 97 67 Q89 80 39 70Z" fill="#4e6fc4"/><circle cx="53" cy="18" r="5" fill="#e7eeff"/>',
+    "공":'<circle cx="50" cy="50" r="39" fill="#fff7e9" stroke="#747c9a" stroke-width="4"/><path d="M50 33L66 45 60 64 40 64 34 45Z M18 31L32 22 43 13 29 12Z M73 20L86 32 88 50 76 43Z M20 70L34 78 40 88 24 83Z M65 79L82 67 85 78 73 87Z" fill="#54617e"/><path d="M50 33L43 13 M34 45L13 49 M60 64L73 87 M66 45L86 32 M40 64L34 78" stroke="#929ab0" stroke-width="3"/>',
+    "가방":'<rect x="35" y="8" width="30" height="20" rx="8" fill="none" stroke="#ad735b" stroke-width="6"/><rect x="13" y="23" width="74" height="69" rx="21" fill="#e9ad83" stroke="#bc8061" stroke-width="4"/><rect x="25" y="51" width="50" height="29" rx="10" fill="#ffdab2"/><path d="M26 40H74" stroke="#bc8061" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="61" r="4" fill="#c68965"/>',
+    "인형":'<g fill="#c28e69"><circle cx="26" cy="25" r="15"/><circle cx="74" cy="25" r="15"/><ellipse cx="50" cy="73" rx="25" ry="22"/><ellipse cx="25" cy="77" rx="12" ry="13"/><ellipse cx="75" cy="77" rx="12" ry="13"/><circle cx="50" cy="44" r="33"/></g><ellipse cx="50" cy="52" rx="14" ry="10" fill="#f6dbb6"/><g fill="#5a423e"><circle cx="39" cy="42" r="4"/><circle cx="61" cy="42" r="4"/><ellipse cx="50" cy="50" rx="5" ry="3"/></g><path d="M44 67L33 60V74L44 70H56L67 74V60L56 67Z" fill="#e77c9f"/>',
+    "풍선":'<path d="M50 68Q68 83 48 97" fill="none" stroke="#8b779f" stroke-width="3"/><ellipse cx="50" cy="36" rx="30" ry="32" fill="#ef91bc" stroke="#d26b9f" stroke-width="3"/><path d="M27 30Q28 15 44 12" stroke="#ffd9ed" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 65L44 74H56Z" fill="#c85e96"/>',
+    "왕관":'<path d="M12 26L31 43 50 14 69 43 88 26 80 74H20Z" fill="#f5c75b" stroke="#c59339" stroke-width="4" stroke-linejoin="round"/><path d="M20 65H80" stroke="#fff0ac" stroke-width="5"/><g fill="#f18eb5"><circle cx="50" cy="51" r="7"/></g><g fill="#fff0ac"><circle cx="12" cy="25" r="5"/><circle cx="50" cy="13" r="5"/><circle cx="88" cy="25" r="5"/></g>',
+    "마법봉":'<path d="M23 89L66 32" stroke="#9778c6" stroke-width="12" stroke-linecap="round"/><path d="M70 4L77 23 97 24 81 37 86 56 69 45 52 56 57 37 41 24 62 23Z" fill="#ffda73" stroke="#d9a446" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="26" r="5" fill="#f6b4d1"/>',
+    "로켓":'<path d="M34 60L18 84 37 78 M66 60L82 84 63 78" fill="#e98999"/><path d="M50 5Q82 32 67 77H33Q18 32 50 5Z" fill="#e9edf9" stroke="#8195ca" stroke-width="4"/><path d="M50 5Q65 18 69 31H31Q35 18 50 5Z" fill="#ec95a6"/><circle cx="50" cy="48" r="12" fill="#8bd4e2" stroke="#628ab4" stroke-width="4"/><path d="M39 80L50 98 61 80Z" fill="#f4b65e"/>',
+    "보석":'<path d="M15 32L33 12H67L85 32 50 88Z" fill="#a9b5f5" stroke="#787fcb" stroke-width="4" stroke-linejoin="round"/><path d="M15 32H85 M33 12L40 32 50 88 60 32 67 12" stroke="#f0e8ff" stroke-width="3" fill="none"/><path d="M40 32H60L50 88Z" fill="#d0d4ff"/>',
+    "트로피":'<path d="M25 19H8V31Q8 48 29 50 M75 19H92V31Q92 48 71 50" fill="none" stroke="#d9a84e" stroke-width="7"/><path d="M24 12H76V32Q76 57 50 61Q24 57 24 32Z" fill="#f6cb68" stroke="#d3a14b" stroke-width="3"/><path d="M45 60H55V79H45Z" fill="#d6a44b"/><rect x="27" y="78" width="46" height="12" rx="5" fill="#a98b72"/><path d="M50 25L54 34 64 35 56 41 59 51 50 45 41 51 44 41 36 35 46 34Z" fill="#fff2b5"/>',
+    "선물":'<rect x="16" y="35" width="68" height="55" rx="8" fill="#a9d8cd" stroke="#71afa4" stroke-width="3"/><rect x="10" y="28" width="80" height="19" rx="6" fill="#ccebe3"/><path d="M44 28H56V90H44Z" fill="#e88eb3"/><path d="M49 28Q12 27 26 12Q38 1 49 28Q60 1 74 12Q88 27 51 28" fill="none" stroke="#e88eb3" stroke-width="7" stroke-linejoin="round"/>'
+  };
+  return map[name]||"";
+}
+
+function petArt(obj){
+  if(ANIMAL_COLLECTION.some(a=>a.name===obj.name))return petIllustration(obj.name);
+  return `<svg class="pet-svg item-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${petItemShape(obj.name)}</svg>`;
+}
+
+function petWardrobe(student,g){
+  const saved=student.petWardrobeV1||{};
+  const animal=g.animals.find(a=>a.name===saved.animal)||g.animals[0]||ANIMAL_COLLECTION[0];
+  const slot=(name)=>["리본","모자","왕관"].includes(name)?"head":["가방"].includes(name)?"back":["풍선"].includes(name)?"balloon":["보석"].includes(name)?"neck":["마법봉","로켓"].includes(name)?"right":"left";
+  const raw=Array.isArray(saved.items)?saved.items:[];
+  const worn=[];
+  for(const name of raw)if(g.items.some(i=>i.name===name)&&!worn.some(n=>slot(n)===slot(name)))worn.push(name);
+  return {animal:animal.name,items:worn,slot};
+}
+
+function setPetWardrobe(kind,index){
+  const st=getStudent();if(!st)return;
+  const g=getGrowthInfo(st),w=petWardrobe(st,g);
+  if(kind==="animal"){const a=ANIMAL_COLLECTION[index];if(!g.animals.includes(a))return;w.animal=a.name;}
+  else if(kind==="item"){const item=ITEM_COLLECTION[index];if(!g.items.includes(item))return;const n=item.name;const had=w.items.includes(n);w.items=w.items.filter(x=>w.slot(x)!==w.slot(n));if(!had)w.items.push(n);}
+  else if(kind==="clear"){w.items=[];}
+  else return;
+  st.petWardrobeV1={animal:w.animal,items:w.items};
+  if(!homeworkActive)saveData();
+  const panel=document.getElementById("collectionDrawerPanel");
+  const scroll=panel?.scrollTop||0;
+  renderAnimalHome();renderGrowthPanel();
+  if(panel)panel.scrollTop=scroll;
+}
+
+function petPreview(student,g){
+  const w=petWardrobe(student,g);
+  return `<div class="pet-preview-art">${petIllustration(w.animal,w.items)}</div><div class="pet-preview-name">${safeHTML(w.animal)}</div>`;
+}
+
+function renderPetStudio(student,g){
+  const w=petWardrobe(student,g);
+  const animalButtons=ANIMAL_COLLECTION.map((a,i)=>g.animals.includes(a)?`<button class="pet-option ${a.name===w.animal?'chosen':''}" type="button" aria-pressed="${a.name===w.animal}" onclick="setPetWardrobe('animal',${i})">${petArt(a)}<span>${safeHTML(a.name)}</span></button>`:"").join("");
+  const itemButtons=ITEM_COLLECTION.map((a,i)=>g.items.includes(a)?`<button class="pet-option ${w.items.includes(a.name)?'chosen':''}" type="button" aria-pressed="${w.items.includes(a.name)}" onclick="setPetWardrobe('item',${i})">${petArt(a)}<span>${safeHTML(a.name)}</span>${w.items.includes(a.name)?'<small>착용 중</small>':''}</button>`:"").join("");
+  return `<section class="pet-studio" aria-label="나만의 동물 꾸미기"><div class="pet-studio-heading"><div><span class="pet-kicker">MY LITTLE FRIEND</span><h2>나만의 동물 꾸미기</h2><p>모은 아이템으로 친구를 꾸며 봐요!</p></div><span class="pet-count">소장 ${g.animals.length+g.items.length} / 24</span></div><div class="pet-studio-grid"><div class="pet-photo"><span class="pet-photo-label">오늘의 착용샷</span><span class="pet-spark one">✦</span><span class="pet-spark two">✧</span>${petPreview(student,g)}<div class="pet-worn">${w.items.length?w.items.map(safeHTML).join(" · "):"아직 착용한 아이템이 없어요"}</div></div><div class="pet-controls"><h3>1. 동물 친구 고르기</h3><div class="pet-options">${animalButtons}</div><h3>2. 아이템 착용하기</h3>${itemButtons?`<div class="pet-options">${itemButtons}</div><button type="button" class="pet-clear" onclick="setPetWardrobe('clear',0)">모두 벗기기</button>`:`<div class="pet-empty">아직 아이템이 없어요. 정답을 5개씩 맞히며 선물을 모아 보세요!</div>`}<p class="pet-tip">아이템을 한 번 더 누르면 벗겨져요. 같은 위치의 아이템은 바꿔 착용할 수 있어요.</p></div></div></section>`;
+}
+
 function collectionCard(obj,earned,newest=false){
   return `<div class="collect-card ${earned?'':'locked'} ${newest?'newest':''}" aria-label="${earned?safeHTML(obj.name)+' 수집 완료':'정답 5개마다 수집할 수 있는 보상'}" title="${earned?safeHTML(obj.name):'정답 5개마다 보상 획득'}">
-    <div class="collect-art">${obj.emoji}</div>
+    <div class="collect-art">${earned?petArt(obj):'<span class="pet-unknown">?</span>'}</div>
     ${earned?'':`<div class="collection-lock" aria-hidden="true">🔒</div>`}
     <div class="collect-name">${earned?safeHTML(obj.name):'???'}</div>
     <div class="collect-caption">${earned?'✓ 수집 완료':'정답 5개마다 선물'}</div>
@@ -2842,7 +3029,7 @@ function renderAnimalHome(){
     container.innerHTML=`<div class="collection-home"><div class="collection-hero learning-hero">
       <div><div class="collection-eyebrow">🎧 듣고 · 찾고 · 합치고 · 읽어요</div>
         <h1>소리쏙쏙 음운인식 활동</h1><p class="learning-intro">소리를 재미있게 익히며 읽기 실력을 키워요!</p></div>
-      <div class="collection-main-animal hangul-mascot" aria-hidden="true">가나다</div></div>
+      <div class="pet-hero-art" aria-hidden="true">${petIllustration("병아리")}</div></div>
       ${renderHomeQuickSwitch()}
       <div class="collection-empty"><div class="big">👩‍🏫</div><h2>교사와 학생을 먼저 등록해 주세요</h2>
       <p>학생을 선택하면 이름이 들어간 학습 홈이 열립니다.<br>학습하면서 동물과 아이템도 함께 모을 수 있어요.</p>
@@ -2865,7 +3052,7 @@ function renderAnimalHome(){
         <h1>${friendly} 함께하는<br>소리쏙쏙 음운인식 활동!</h1>
         <p class="learning-intro">소리를 듣고, 찾고, 합치고, 나누면서<br>차근차근 글자 읽기 실력을 키워요.</p>
         <div class="collection-top-action"><button type="button" onclick="goLessonSelectScreen()">📚 음소 고르고 공부 시작! →</button><button type="button" class="home-confusion-go" onclick="goConfusionSelectScreen()">🎯 혼동하는 글자 집중 연습</button></div>
-      </div><div class="collection-main-animal hangul-mascot" aria-hidden="true">가나다</div>
+      </div><div class="pet-hero-art" aria-hidden="true">${petPreview(student,g)}</div>
     </div>
     ${renderHomeQuickSwitch()}
     <section class="learning-steps" aria-label="음운인식 공부 순서">
@@ -2873,8 +3060,9 @@ function renderAnimalHome(){
       <div class="learning-step"><span class="step-icon">🗣️</span><div><strong>2. 소리 공부를 해요</strong><span>찾기·합치기·나누기·읽기 연습</span></div></div>
       <div class="learning-step"><span class="step-icon">🌟</span><div><strong>3. 실력을 확인해요</strong><span>읽기 점검을 하고 보상도 모아요</span></div></div>
     </section>
+    ${renderPetStudio(student,g)}
     <section class="learning-reward-strip" aria-label="학습 보상 미리보기">
-      <div class="reward-summary"><span class="reward-art">${g.stage.emoji}</span><div>
+      <div class="reward-summary"><span class="reward-art">${petIllustration(petWardrobe(student,g).animal,petWardrobe(student,g).items)}</span><div>
         <div class="reward-title">${label}의 칭찬 선물 🎁</div>
         <div class="reward-note">동물 ${g.animals.length}/${ANIMAL_COLLECTION.length}마리 · 아이템 ${g.items.length}/${ITEM_COLLECTION.length}개 · ⭐ ${g.exp}점</div>
       </div></div><button type="button" onclick="toggleCollectionAlbum()">🐾 동물 도감 열어보기</button>
@@ -2884,7 +3072,7 @@ function renderAnimalHome(){
       <div class="album-inside">
         <div class="collection-progress-card"><div><div class="collection-next">✨ 다음 보상: ${nextLabel}</div>
           <div class="collection-bar" role="progressbar" aria-valuenow="${g.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="다음 보상까지 진행률"><div style="width:${g.pct}%"></div></div>
-          <p class="collection-how">도전하면 1점, 정답은 추가 2점! 공부할수록 수집할 수 있어요.</p></div>
+          <p class="collection-how">정답 5개마다 새로운 동물 또는 아이템을 받아요!</p></div>
           <div class="collection-points">⭐ ${g.exp}점</div></div>
         <section class="collection-section"><div class="collection-heading"><h2>🐾 동물 도감</h2><span class="col-count">${g.animals.length}/${ANIMAL_COLLECTION.length}마리</span></div>
           <div class="collection-grid">${animalCards}</div></section>
@@ -2907,7 +3095,7 @@ function updateCollectionDock(){
   if(!st){dock.hidden=true;closeCollectionDrawer();return;}
   const g=getGrowthInfo(st);
   dock.hidden=false;
-  dock.innerHTML=`<span class="dock-art" aria-hidden="true">${g.stage.emoji}</span><span><span class="dock-name">🐾 동물 도감</span><span class="dock-count">${g.animals.length}마리 · 아이템 ${g.items.length}개 · ⭐ ${g.exp}점</span></span>`;
+  dock.innerHTML=`<span class="dock-art" aria-hidden="true">${petIllustration(petWardrobe(st,g).animal,petWardrobe(st,g).items)}</span><span><span class="dock-name">🐾 동물 도감</span><span class="dock-count">${g.animals.length}마리 · 아이템 ${g.items.length}개 · ⭐ ${g.exp}점</span></span>`;
   dock.setAttribute('aria-label',`${st.name}의 동물 도감 열기, 동물 ${g.animals.length}마리, 아이템 ${g.items.length}개`);
   if(!document.getElementById('collectionDrawer').hidden)renderCollectionDrawer();
 }
@@ -2919,8 +3107,9 @@ function renderCollectionDrawer(){
   const nextText=g.next?`다음 선물 ${g.next.emoji} ${safeHTML(g.next.name)}까지 ${g.correctToNext}개 더 맞히면 돼요.`:'모든 보상을 모았어요! 🎉';
   panel.innerHTML=`<div class="drawer-heading"><h2>🐾 ${safeHTML(student.name)}의 동물 도감</h2>
     <button class="drawer-close" type="button" onclick="closeCollectionDrawer()" aria-label="동물 도감 닫기">✕ 닫기</button></div>
-    <div class="drawer-top"><span class="drawer-animal">${g.stage.emoji}</span><div class="drawer-meta"><b>⭐ ${g.exp}점</b><br>${nextText}
+    <div class="drawer-top"><span class="drawer-animal">${petIllustration(petWardrobe(student,g).animal,petWardrobe(student,g).items)}</span><div class="drawer-meta"><b>⭐ ${g.exp}점</b><br>${nextText}
       <div class="drawer-progress"><div style="width:${g.pct}%"></div></div><small>정답을 맞히면 새로운 동물과 아이템을 모아요!</small></div></div>
+    ${renderPetStudio(student,g)}
     <section class="drawer-section"><h3>🐾 동물 ${g.animals.length}/${ANIMAL_COLLECTION.length}</h3>
       <div class="collection-grid">${ANIMAL_COLLECTION.map(a=>collectionCard(a,g.animals.includes(a))).join('')}</div></section>
     <section class="drawer-section"><h3>🎒 아이템 ${g.items.length}/${ITEM_COLLECTION.length}</h3>
@@ -2947,7 +3136,7 @@ function renderGrowthPanel(){
   const g=getGrowthInfo(student);
   const nextText=g.next?`${g.correctToNext}개 더 맞히면 ${g.next.emoji} ${safeHTML(g.next.name)} 획득!`:'모든 보상을 모았어요!';
   panel.innerHTML=`<div class="collection-mini">
-    <div class="mini-icons"><span class="animal">${g.stage.emoji}</span><span>${safeHTML(student.name)}의 동물 수집<br><small>🐾 ${g.animals.length}/${ANIMAL_COLLECTION.length} · 🎒 ${g.items.length}/${ITEM_COLLECTION.length} · ⭐ ${g.exp}점</small></span></div>
+    <div class="mini-icons"><span class="animal">${petIllustration(petWardrobe(student,g).animal,petWardrobe(student,g).items)}</span><span>${safeHTML(student.name)}의 동물 수집<br><small>🐾 ${g.animals.length}/${ANIMAL_COLLECTION.length} · 🎒 ${g.items.length}/${ITEM_COLLECTION.length} · ⭐ ${g.exp}점</small></span></div>
     <div><div class="muted" style="margin-bottom:7px">${nextText}</div><button onclick="openCollectionDrawer()">🐾 동물 도감 보기</button></div>
   </div>`;
 }
@@ -2960,7 +3149,7 @@ function showGrowthLevelUp(student, before, after){
   document.querySelector('.collection-unlock-overlay')?.remove();
   const overlay=document.createElement('div');overlay.className='collection-unlock-overlay';
   overlay.innerHTML=`<div class="collection-unlock-box" role="dialog" aria-modal="true" aria-label="새로운 수집 보상">
-      <h2>🎉 새 보상 획득!</h2><div class="unlocked-art">${reward.emoji}</div>
+      <h2>🎉 새 보상 획득!</h2><div class="unlocked-art">${petArt(reward)}</div>
       <p>${safeHTML(student.name)}의 ${safeHTML(reward.name)} 수집 성공!</p>
       <p style="font-size:14px">${unlocked.length>1?'새 보상 '+unlocked.length+'개를 얻었어요!':'동물 도감에서 확인해 보세요!'}</p>
       <button type="button" onclick="this.closest('.collection-unlock-overlay').remove()">신난다! ✨</button>
