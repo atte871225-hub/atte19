@@ -252,6 +252,8 @@ html[data-student-view] .classroom-share{display:none}
   .classroom-share svg{width:86px}
   .classroom-share p{font-size:12px}
 }
+.reading-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
+.reading-preview-head .change-reading{min-height:44px;padding:5px 14px;font-size:16px;font-weight:700;background:var(--y);color:#2b2118;border-radius:12px}
 </style>
 </head>
 <body>
@@ -365,7 +367,8 @@ const samplerReady = (async () => {
 function seg(id,opts,val){return `<div class="seg" id="${id}">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" class="${String(v)===String(val)?'on':''}">${l}</button>`).join('')}</div>`}
 function preview(t){
   const pv=a=>a.map(o=>`<span>${pic(o.p)}${esc(o.t)}</span>`).join('');
-  return `<div class="box"><h3>${esc(t.title)} <span class="std">· ${wc(t)}어절 · ${t.sents.length}문장 · ${esc(t.grade)}학년군</span></h3>
+  return `<div class="box"><div class="reading-preview-head"><h3>${esc(t.title)} <span class="std">· ${wc(t)}어절 · ${t.sents.length}문장 · ${esc(t.grade)}학년군</span></h3>
+  <button class="change-reading" id="another-reading" type="button">글 바꾸기</button></div>
   <div class="text" style="font-size:18px;padding:10px 12px">${t.sents.map(esc).join(' ')}</div>
   <h3>핵심 단어 (그림 선택지)</h3><div class="pv">${t.words.map(w=>`<span><b>${esc(w.w)}</b> ${w.a.slice(0,CFG.n).map(pic).join('')}</span>`).join('')}</div>
   <h3>내용 확인</h3>${t.quiz.map((q,i)=>`<p style="margin:6px 0">${i+1}. ${esc(q.q)}</p><div class="pv">${pv(q.a.slice(0,CFG.n).map(o=>({t:o.t,p:showPic(i===0?'q1':'q')?o.p:''})))}</div>`).join('')}
@@ -387,7 +390,6 @@ function setup(msg){
    <div>어절 수 ${seg('sw',[[20,'약 20어절'],[30,'약 30어절'],[40,'약 40어절'],[60,'약 60어절']],CFG.words)}</div>
    <div>난이도(학년) ${seg('sg',[['1~2','1~2학년군'],['3~4','3~4학년군']],CFG.grade)}</div>
    <div class="row" style="justify-content:flex-start;margin:0"><button class="go" id="gen" style="background:var(--c1)" type="button">글 생성하기</button>
-   <button class="alt" id="another-reading" type="button">같은 주제의 다른 글</button>
    <span class="std" id="gmsg" role="status" style="align-self:center">기본 주제마다 생활 글이 두 편 있어요.</span></div>
    <details id="import-panel">
     <summary>직접 쓴 주제로 글 가져오기</summary>
@@ -416,7 +418,7 @@ function setup(msg){
   document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(g.id==='st')$('#tt').value='';read();if(g.id==='sn')setup()}));
   $('#lib').onchange=()=>{read();CFG.ti=+$('#lib').value;saveCfg();setup()};
   $('#gen').onclick=()=>generate();
-  $('#another-reading').onclick=()=>generate(true);
+  $('#another-reading').onclick=async()=>{await generate(true);$('#another-reading').focus()};
   $('#copy-prompt').onclick=copyReadingPrompt;
   $('#load-reading').onclick=importReading;
   $('#start').onclick=()=>{read();const v=$('#al').value.trim();if(!v){$('#msg').textContent='학생 별칭을 적어 주세요.';$('#al').focus();return}alias=v;DB.last=v;DB.profiles[v]=DB.profiles[v]||{};saveCfg();newRun();word()};
