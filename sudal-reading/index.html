@@ -258,6 +258,8 @@ html[data-student-view] .classroom-share{display:none}
 .sentence-picture{max-width:700px;margin:16px auto 10px;border:2px solid #b9dfcd;border-radius:22px;overflow:hidden;background:#f8fbf7}
 .sentence-picture svg,.sentence-picture img{display:block;width:100%;height:auto}
 .sentence-caption{text-align:center;margin:12px auto;font-size:clamp(20px,3vw,28px);line-height:1.6}
+.sentence-picture .storybook-panel{position:relative;aspect-ratio:var(--sheet-width) / var(--sheet-height);overflow:hidden}
+.sentence-picture .storybook-panel img{position:absolute;display:block;width:200%;height:200%;max-width:none;left:var(--panel-left);top:var(--panel-top)}
 </style>
 </head>
 <body>
@@ -934,7 +936,19 @@ function scenePerson(pose){
    '<ellipse cx="-11" cy="-77" rx="4.9" ry="2.8" fill="#e9958b" opacity=".69" stroke="none"/><ellipse cx="12" cy="-77" rx="4.9" ry="2.8" fill="#e9958b" opacity=".69" stroke="none"/>'+
    '<ellipse cx="-7" cy="-83" rx="2" ry="2.8" fill="#493b4d" stroke="none"/><ellipse cx="8" cy="-83" rx="2" ry="2.8" fill="#493b4d" stroke="none"/><path d="M-3-73q4 4 9 0" fill="none" stroke="#885658" stroke-width="1.5"/></g></g>';
 }
+const BIRTHDAY_CARD_SHEETS = [["birthday-card-scenes-a.png",1536,1024],["birthday-card-scenes-b.png",1536,1024]];
+function birthdayCardIllustration(sentence,index){
+  if(index===5) return '<img src="./art/birthday-card-three-stars.png" alt="'+esc(sentence)+'" width="1536" height="1024" decoding="async">';
+  const sheet = BIRTHDAY_CARD_SHEETS[Math.floor(index/4)];
+  if(!sheet) return '';
+  const [source,width,height]=sheet;
+  const cell=index%4;
+  return `<div class="storybook-panel" style="--sheet-width:${width};--sheet-height:${height};--panel-left:${cell%2?-100:0}%;--panel-top:${cell>=2?-100:0}%">
+    <img src="./art/${source}" alt="${esc(sentence)}" decoding="async">
+  </div>`;
+}
 function sceneDrawing(reading,index){
+  if(reading.title==='친구에게 준 생일 카드') return birthdayCardIllustration(reading.sents[index],index);
   const plan=Object.hasOwn(READING_SCENES,reading.title)?READING_SCENES[reading.title][index]:null;
   if(!plan)return '';
   if(reading.title==='사과가 굴러갔어요'&&index===0){
