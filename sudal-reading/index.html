@@ -256,7 +256,7 @@ html[data-student-view] .classroom-share{display:none}
 .reading-preview-head .change-reading{min-height:44px;padding:5px 14px;font-size:16px;font-weight:700;background:var(--y);color:#2b2118;border-radius:12px}
 
 .sentence-picture{max-width:700px;margin:16px auto 10px;border:2px solid #b9dfcd;border-radius:22px;overflow:hidden;background:#f8fbf7}
-.sentence-picture svg{display:block;width:100%;height:auto}
+.sentence-picture svg,.sentence-picture img{display:block;width:100%;height:auto}
 .sentence-caption{text-align:center;margin:12px auto;font-size:clamp(20px,3vw,28px);line-height:1.6}
 </style>
 </head>
@@ -886,24 +886,69 @@ const SCENE_DECOR = {
   tracks:'<ellipse cx="-16" cy="3" rx="9" ry="4" fill="#c19362" stroke="none"/><ellipse cx="16" cy="-8" rx="9" ry="4" fill="#c19362" stroke="none"/>',
   snowball:'<circle r="27" fill="#f9fcff" stroke="#b9d3e5"/>'
 };
+
+const ILLUSTRATION_DEFS = '<defs>'+
+  '<linearGradient id="book-room" x2="0" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#f4ddc5"/></linearGradient>'+
+  '<linearGradient id="book-floor" x2="0" y2="1"><stop stop-color="#e5c6a0"/><stop offset="1" stop-color="#f4dfbc"/></linearGradient>'+
+  '<linearGradient id="book-sky" x2="0" y2="1"><stop stop-color="#bbdfe6"/><stop offset="1" stop-color="#edf6df"/></linearGradient>'+
+  '<linearGradient id="book-grass" x2="0" y2="1"><stop stop-color="#b6d2a1"/><stop offset="1" stop-color="#86b59e"/></linearGradient>'+
+  '<linearGradient id="book-skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6ceb0"/><stop offset="1" stop-color="#df986f"/></linearGradient>'+
+  '<linearGradient id="book-hair" x2="0" y2="1"><stop stop-color="#4d3940"/><stop offset="1" stop-color="#292533"/></linearGradient>'+
+  '<linearGradient id="book-teal" x2="1" y2="1"><stop stop-color="#a5cfbd"/><stop offset="1" stop-color="#5c978b"/></linearGradient>'+
+  '<linearGradient id="book-rose" x2="1" y2="1"><stop stop-color="#edb0bc"/><stop offset="1" stop-color="#bf748e"/></linearGradient>'+
+  '<linearGradient id="book-blue" x2="1" y2="1"><stop stop-color="#adcedd"/><stop offset="1" stop-color="#6c96ac"/></linearGradient>'+
+  '<radialGradient id="book-light"><stop stop-color="#fff9dd" stop-opacity=".38"/><stop offset="1" stop-color="#fff9dd" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="book-shadow"><stop stop-color="#4c4b50" stop-opacity=".23"/><stop offset="1" stop-color="#4c4b50" stop-opacity="0"/></radialGradient>'+
+  '<filter id="book-paper" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".72" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>'+
+  '</defs>';
+const SCENE_ATMOSPHERE = {
+  room:'<path d="M12 55L128 0h73L62 183H12z" fill="#fff8e0" opacity=".39"/><path d="M0 203h420m-420 29h420m-359-50-36 78m153-78-10 78m126-78 27 78" fill="none" stroke="#b48e6e" opacity=".13"/>',
+  field:'<path d="M8 82q20-33 51-14 26-18 51 9-64 5-102 5zm307-29q13-18 34-9 19-15 41 7z" fill="#fffbe8" opacity=".62"/><path d="M17 229q16-7 24 0m-34 14q15-5 30 1m346-24q14-6 26 0m-14 18q16-5 22-3" stroke="#689d7e" fill="none" opacity=".32" stroke-width="2"/>',
+  garden:'<path d="M0 223Q-2 187 15 177q13 21 7 42 6-29 24-34-2 26-18 40zm420-11q-20-27-38-24 2 22 23 35-26-15-38-6 20 21 53 18z" fill="#79a786" opacity=".56"/>',
+  rain:'<path d="M2 219q64-9 118 2m135 10q55-9 114 0M42 245q23-4 53 0" stroke="#edf5fc" fill="none" opacity=".7" stroke-width="3"/>',
+  snow:'<path d="M5 218q62-12 113 5m168 4q43-13 121-6" stroke="#d6e9ec" fill="none" stroke-width="3"/>',
+  stage:'<ellipse cx="207" cy="224" rx="154" ry="27" fill="#fff0bf" opacity=".58"/>'
+};
+function bookEnvironment(setting){
+  const palettes={room:['#fff0dc','#f4d6ae','room','floor'],field:['#e5f4fb','#b2d594','sky','grass'],garden:['#e3f4f3','#b5d593','sky','grass'],road:['#e6f3fa','#c9d9d7','sky','floor']};
+  const palette=palettes[setting];
+  const background=palette?SCENE_BACKGROUNDS[setting].replace(palette[0],'url(#book-'+palette[2]+')').replace(palette[1],'url(#book-'+palette[3]+')'):SCENE_BACKGROUNDS[setting];
+  return background+'<ellipse cx="160" cy="45" rx="185" ry="114" fill="url(#book-light)"/>'+(SCENE_ATMOSPHERE[setting]||'');
+}
 function scenePerson(pose){
-  const adult=pose==='adult', crouched=pose==='crouch', moving=pose==='kick', bowing=pose==='bow', clapping=pose==='clap';
-  const shirt=adult?'#729db5':pose==='kid2'?'#d5849b':'#82aba0';
-  const leg=crouched?'M-8-36l-14 17 22 13m6-30 20 13-13 18':moving?'M-8-36l-15 18-4 15m33-33 16 12 13-8':'M-8-34l-3 29m17-29 5 29';
-  const arms=clapping?'M-13-62l-14 3 23-13m19 10 15 3-22-13':crouched?'M-11-60l-13 17 34 8m5-25 17 9 10 7':'M-13-61l-13 20m39-20 17-12';
-  return '<g transform="translate(0 0) scale('+(adult?1.19:1)+')"><path d="'+leg+'" fill="none" stroke="#596879" stroke-width="8"/><path d="'+arms+'" fill="none" stroke="#d39978" stroke-width="7"/><path d="M-16-64q16-8 32 0l4 29h-40z" fill="'+shirt+'"/><g transform="'+(bowing?'translate(15 14) rotate(20)':crouched?'translate(9 4)':'')+'"><circle cy="-83" r="20" fill="#edba97"/><path d="M-19-84q-4-23 19-23 24 0 20 22-12-3-19-12-8 10-20 13z" fill="'+(adult?'#67564f':'#504044')+'"/><circle cx="-6" cy="-81" r="1.7" fill="#4a3d44" stroke="none"/><circle cx="8" cy="-81" r="1.7" fill="#4a3d44" stroke="none"/><path d="M-3-74q4 4 8 0" fill="none" stroke-width="1.5"/></g></g>';
+  const adult=pose==='adult', low=pose==='crouch', moving=pose==='kick', bowing=pose==='bow', clapping=pose==='clap', second=pose==='kid2';
+  const knit=adult?'blue':second?'rose':'teal';
+  const legs=low?'M-8-36l-15 17 24 11m7-28 20 13-13 18':moving?'M-9-36l-15 19-4 15m33-34 16 13 15-8':'M-9-36l-3 30m19-30 5 30';
+  const hands=clapping?'M-15-61l-10 8 23-13m17 5 12 8-27-13':low?'M-14-60l-11 16 26 5m14-21 18 10 10 5':'M-14-60l-12 22m40-22 16-13';
+  const shoes=low?'M-4-7q12-6 13 0t-13 3zm15 3q13-7 15 0t-15 3z':moving?'M-32-5q11-4 13 0 1 5-13 7zm62-24q3-9 10-7 5 2 0 7l-8 5z':'M-18-6q9-5 14 1 4 6-6 7h-11q-5-2 3-8zm25 1q8-5 14 1 5 6-5 6H7q-5-2 0-7z';
+  return '<g transform="scale('+(adult?1.18:1.07)+')">'+
+   '<path d="'+legs+'" stroke="#56617e" fill="none" stroke-width="10"/><path d="'+shoes+'" fill="#fbf3db" stroke="#747080" stroke-width="1.1"/>'+
+   '<path d="'+hands+'" fill="none" stroke="#d69d7e" stroke-width="8.2"/><path d="M-16-63q16-9 32 0l5 27q-17 6-42 0z" fill="url(#book-'+knit+')" stroke="#62697b" stroke-width="1.2"/>'+
+   '<path d="M-9-66q9 9 18 0m-25 24q16 4 31 1" fill="none" stroke="#f9f5dd" opacity=".68"/>'+
+   '<g transform="'+(bowing?'translate(13 12) rotate(25)':low?'translate(9 5) rotate(9)':second?'rotate(-4)':'')+'">'+
+   '<ellipse cx="-21" cy="-81" rx="5" ry="6" fill="#e9a983"/><ellipse cx="21" cy="-81" rx="5" ry="6" fill="#e9a983"/>'+
+   '<path d="M-22-85q0-20 22-22 22 0 22 22 1 23-21 25-23-2-23-25z" fill="url(#book-skin)" stroke="#886167" stroke-width="1.1"/>'+
+   '<path d="M-23-81q-6-25 10-30 8-6 22-2 18 3 15 28l-6-3q-12-2-21-12-2 12-18 17z" fill="url(#book-hair)" stroke="none"/>'+
+   (second?'<path d="M21-92q11 1 12 10-1 9-13 10-4-13 1-20z" fill="url(#book-hair)" stroke="none"/><circle cx="23" cy="-88" r="3.6" fill="#edbd68" stroke="none"/>':'')+
+   '<path d="M-16-98q3-7 13-8m6-1q9 0 13 6" fill="none" stroke="#92747b" opacity=".57" stroke-width="1"/>'+
+   '<ellipse cx="-11" cy="-77" rx="4.9" ry="2.8" fill="#e9958b" opacity=".69" stroke="none"/><ellipse cx="12" cy="-77" rx="4.9" ry="2.8" fill="#e9958b" opacity=".69" stroke="none"/>'+
+   '<ellipse cx="-7" cy="-83" rx="2" ry="2.8" fill="#493b4d" stroke="none"/><ellipse cx="8" cy="-83" rx="2" ry="2.8" fill="#493b4d" stroke="none"/><path d="M-3-73q4 4 9 0" fill="none" stroke="#885658" stroke-width="1.5"/></g></g>';
 }
 function sceneDrawing(reading,index){
   const plan=Object.hasOwn(READING_SCENES,reading.title)?READING_SCENES[reading.title][index]:null;
   if(!plan)return '';
+  if(reading.title==='사과가 굴러갔어요'&&index===0){
+    return '<img src="./art/lunch-apple.png" alt="'+esc(reading.sents[index])+'">';
+  }
   const [setting,...layers]=plan.split(' ');
+  const shadows=layers.map(layer=>{const [name,x,y,scale=1]=layer.split(':');return /^(kid2?|adult|crouch|kick|bow|clap|table|car|bus|train|couch)$/.test(name)?'<ellipse cx="'+x+'" cy="'+(Number(y)+5)+'" rx="'+(Math.abs(scale)*43)+'" ry="8" fill="url(#book-shadow)"/>':'';}).join('');
   const art=layers.map(layer=>{
     const [name,x,y,scale=1]=layer.split(':');
     const shape=SCENE_PROPS[name]||SCENE_DECOR[name]||
       (Object.hasOwn(P,name)?'<g transform="translate(-50 -50)">'+P[name]+'</g>':scenePerson(name));
     return '<g transform="translate('+x+' '+y+') scale('+scale+' '+Math.abs(scale)+')">'+shape+'</g>';
   }).join('');
-  return '<svg viewBox="0 0 420 260" width="840" height="520" role="img" aria-label="'+esc(reading.sents[index])+'" xmlns="http://www.w3.org/2000/svg">'+SCENE_BACKGROUNDS[setting]+'<g stroke="#594b52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
+  return '<svg viewBox="0 0 420 260" width="840" height="520" role="img" aria-label="'+esc(reading.sents[index])+'" xmlns="http://www.w3.org/2000/svg">'+ILLUSTRATION_DEFS+bookEnvironment(setting)+shadows+'<g stroke="#6e5962" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+art+'</g><rect width="420" height="260" filter="url(#book-paper)" opacity=".075" style="mix-blend-mode:multiply" pointer-events="none"/></svg>';
 }
 function revealSentencePicture(){
   const reading=cur();
