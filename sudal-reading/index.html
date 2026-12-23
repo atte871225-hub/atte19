@@ -254,6 +254,12 @@ html[data-student-view] .classroom-share{display:none}
 }
 .reading-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
 .reading-preview-head .change-reading{min-height:44px;padding:5px 14px;font-size:16px;font-weight:700;background:var(--y);color:#2b2118;border-radius:12px}
+
+.sentence-picture{margin:18px 0 10px;padding:clamp(14px,4vw,36px);border:2px solid #b9dfcd;border-radius:24px;background:linear-gradient(180deg,#edfaff,#e9f8ee);display:flex;justify-content:center;align-items:center;gap:clamp(6px,3vw,24px);min-height:clamp(130px,32vw,245px);overflow:hidden}
+.sentence-picture>span{flex:0 1 auto;display:grid;place-items:center;font-size:clamp(32px,10vw,88px);line-height:1.1}
+.sentence-picture .emo{font-size:inherit}
+.sentence-picture svg{width:clamp(38px,13vw,110px);height:auto}
+.sentence-caption{text-align:center;margin:12px auto;font-size:clamp(20px,3vw,28px);line-height:1.6}
 </style>
 </head>
 <body>
@@ -659,12 +665,50 @@ function word(){
   }
 }
 function textHtml(c){return `<div class="text">${cur().sents.map((s,i)=>`<span class="${i===c?'cur':i<c?'past':''}">${esc(s)}</span>`).join(' ')}</div>`}
+const SENTENCE_PICTURES = {
+  "사과가 굴러갔어요": ["tray apple milk","apple ↘️ ▫️","🧒 🤲 apple","🧒 apple 🧑‍🏫","🧑‍🏫 apple 🗑️","tray apple ✨","🧒 🧼 🚰","🧒 apple 😋"],
+  "담장 너머로 간 공": ["🧒 ⚽ 👟","ball ↗️ 🧱","🧒 💬 🧑‍🏫","🧑‍🏫 🤲 ball","🧱 🛣️ 🚗","👫 ⏳ 🏟️","🧱 ↔️ ⚽","👟 ⚽ 🧒"],
+  "친구에게 준 생일 카드": ["📅 🎂 🎉","📄 🖍️ 🌷","💌 ✍️ 🎉","🧒 💌 😊","🌷 ⭐ 💌","🖍️ ⭐ 🌟","💌 🪑","🏠 💌 👪"],
+  "달팽이가 나온 아침": ["🌦️ 🍃 🐌","🍃 🐌","🐌 ↗️","🧒 👀 🐌","🐌 ✨ 🍃","🧒 👀 🐌","🍃 🐌 ↪️","🧒 🖍️ 🐌"],
+  "기차 창밖의 풍경": ["👵 🧒 🚆","🪟 🌾","🚆 🚇 🌑","🚇 🚆 ☀️","🌾 🛤️","🧒 🪟 🌑","🚆 ⛰️","🧒 💬 👵"],
+  "우산 하나를 나누어 썼어요": ["🏫 🌧️","🧒 ☂️ ⏳","🧒 ☂️ 🧒","👫 ☂️ 👣","🧒 💬 ☂️","👫 💧 👣","👕 🧒 😊","🏠 ☂️ 💧"],
+  "소파 밑의 장난감": ["🧒 🔎 🚗","🛋️ ↘️ 🛞","✋ 📏","📏 🚗","🧒 👀 🛋️","✋ 📏 🛋️","📏 ➡️ 🚗","🚗 📦"],
+  "북소리가 난 학교 축제": ["🏫 🧒 🎭","🧒 🥁","🥁 💃 🕺","🎭 👏","🧒 🥁 🐢","🥁 👣","🥁 👟 💨","👫 🙇 👏"],
+  "우유가 쏟아졌어요": ["tray 🧒 milk","milk 💧 tray","🧻 ✋ tray","🧻 🗑️","🧑‍🏫 👀 tray","🤲 milk","milk tray","👫 🚰 🧼"],
+  "차례를 기다린 줄넘기": ["🏫 🧒 🪢","👫 💬 🪢","🧒 🪢 🤝","🧒 🪢 ↩️","👫 🪢 🏟️","🪢 🔄","👫 🔢 🪢","🔔 🪢 🏫"],
+  "책갈피를 만들었어요": ["🧒 ✂️ 🔖","📄 ✂️ ⭐","🔖 🎀","📖 🔖","🎀 📕","🎀 📖","📖 🔖 ✨","🧒 💭 🔖"],
+  "참새의 모래 목욕": ["🐦 ↘️ 🏖️","🐦 🪽","🏖️ 💨 🐦","🐦 ↗️ 🌳","🏖️ 🐾","🧒 👀 🐦","🧒 🖍️ 🐦","🖼️ 🐦 🪽"],
+  "버스에서 내리는 순서": ["🧒 🚌 🏪","🚌 🔊 🚏","🧒 👆 🔴","🚌 🚪 👣","🚌 🧒 💺","🚪 🎒 🧒","🧍 ⏳ 🚪","🚏 🏪"],
+  "추운 날 장갑을 챙겨요": ["🪟 ❄️","🧢 🧒 🧤","🧒 ❄️ ⚪","🏠 💧 🧤","🪟 🌲 ❄️","🏠 ⚪","🏠 🧤 🧤","🧒 🧤 ☀️"],
+  "가족과 빨래를 정리했어요": ["👨 🧺 👕","🧒 🤲 🧻","🧦 🧦","🧻 🧦 🗄️","🧻 📚","🧦 👀 🧦","🗄️ 🧦","👨 🧺 🧒"],
+  "운동회 날 물 마시기": ["🏟️ 🏃","🏃 💨 💧","🌳 🧒 🧴","🧒 🙌 🏃","🏟️ ☀️","🧒 🧻 💦","🏃 👋 🧒","👫 🏫"]
+};
+function pictureForSentence(reading, index){
+  const sentence = reading.sents[index];
+  const preset = SENTENCE_PICTURES[reading.title]?.[index];
+  if(preset) return preset.split(' ');
+  return [...new Set(reading.words.filter(word=>sentence.includes(word.w)).map(word=>word.a[0]))].slice(0,3);
+}
+function revealSentencePicture(){
+  const reading=cur();
+  const index=R.si;
+  const pictures=pictureForSentence(reading,index);
+  const next=()=>{R.si++;sent()};
+  if(!pictures.length){next();return}
+  card('--c2',`<h2>그림으로 만나요</h2>
+    <div class="sentence-picture" role="img" aria-label="${esc(reading.sents[index])}">
+      ${pictures.map(p=>`<span>${pic(p)}</span>`).join('')}
+    </div>
+    <p class="sentence-caption">${esc(reading.sents[index])}</p>
+    <div class="row"><button class="go" id="next-sentence">${index+1<reading.sents.length?'다음 문장':'혼자 읽기'}</button></div>`);
+  $('#next-sentence').onclick=next;
+}
 function sent(){
   R.step='sent';const S=cur().sents;
   if(R.si<S.length){
     card('--c2',`<h2>듣고 따라 읽어요 ${R.si+1} / ${S.length}</h2>${R.si===0?ins('잘 듣고 따라 읽어 보세요.',null,true):''}${textHtml(R.si)}
     <div class="row"><button class="alt" id="ls">문장 다시 듣기</button><button class="go" id="nx">따라 읽었어요</button></div>`);
-    say((R.si===0?'잘 듣고 따라 읽어 보세요. ':'')+S[R.si]);$('#ls').onclick=()=>say(S[R.si]);$('#nx').onclick=()=>{R.si++;sent()};return;
+    say((R.si===0?'잘 듣고 따라 읽어 보세요. ':'')+S[R.si]);$('#ls').onclick=()=>say(S[R.si]);$('#nx').onclick=revealSentencePicture;return;
   }
   const chal=CFG.mode==='challenge';
   if(R.self===0){
