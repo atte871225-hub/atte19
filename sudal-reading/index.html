@@ -255,10 +255,8 @@ html[data-student-view] .classroom-share{display:none}
 .reading-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
 .reading-preview-head .change-reading{min-height:44px;padding:5px 14px;font-size:16px;font-weight:700;background:var(--y);color:#2b2118;border-radius:12px}
 
-.sentence-picture{margin:18px 0 10px;padding:clamp(14px,4vw,36px);border:2px solid #b9dfcd;border-radius:24px;background:linear-gradient(180deg,#edfaff,#e9f8ee);display:flex;justify-content:center;align-items:center;gap:clamp(6px,3vw,24px);min-height:clamp(130px,32vw,245px);overflow:hidden}
-.sentence-picture>span{flex:0 1 auto;display:grid;place-items:center;font-size:clamp(32px,10vw,88px);line-height:1.1}
-.sentence-picture .emo{font-size:inherit}
-.sentence-picture svg{width:clamp(38px,13vw,110px);height:auto}
+.sentence-picture{max-width:700px;margin:16px auto 10px;border:2px solid #b9dfcd;border-radius:22px;overflow:hidden;background:#f8fbf7}
+.sentence-picture svg{display:block;width:100%;height:auto}
 .sentence-caption{text-align:center;margin:12px auto;font-size:clamp(20px,3vw,28px);line-height:1.6}
 </style>
 </head>
@@ -665,40 +663,256 @@ function word(){
   }
 }
 function textHtml(c){return `<div class="text">${cur().sents.map((s,i)=>`<span class="${i===c?'cur':i<c?'past':''}">${esc(s)}</span>`).join(' ')}</div>`}
-const SENTENCE_PICTURES = {
-  "사과가 굴러갔어요": ["tray apple milk","apple ↘️ ▫️","🧒 🤲 apple","🧒 apple 🧑‍🏫","🧑‍🏫 apple 🗑️","tray apple ✨","🧒 🧼 🚰","🧒 apple 😋"],
-  "담장 너머로 간 공": ["🧒 ⚽ 👟","ball ↗️ 🧱","🧒 💬 🧑‍🏫","🧑‍🏫 🤲 ball","🧱 🛣️ 🚗","👫 ⏳ 🏟️","🧱 ↔️ ⚽","👟 ⚽ 🧒"],
-  "친구에게 준 생일 카드": ["📅 🎂 🎉","📄 🖍️ 🌷","💌 ✍️ 🎉","🧒 💌 😊","🌷 ⭐ 💌","🖍️ ⭐ 🌟","💌 🪑","🏠 💌 👪"],
-  "달팽이가 나온 아침": ["🌦️ 🍃 🐌","🍃 🐌","🐌 ↗️","🧒 👀 🐌","🐌 ✨ 🍃","🧒 👀 🐌","🍃 🐌 ↪️","🧒 🖍️ 🐌"],
-  "기차 창밖의 풍경": ["👵 🧒 🚆","🪟 🌾","🚆 🚇 🌑","🚇 🚆 ☀️","🌾 🛤️","🧒 🪟 🌑","🚆 ⛰️","🧒 💬 👵"],
-  "우산 하나를 나누어 썼어요": ["🏫 🌧️","🧒 ☂️ ⏳","🧒 ☂️ 🧒","👫 ☂️ 👣","🧒 💬 ☂️","👫 💧 👣","👕 🧒 😊","🏠 ☂️ 💧"],
-  "소파 밑의 장난감": ["🧒 🔎 🚗","🛋️ ↘️ 🛞","✋ 📏","📏 🚗","🧒 👀 🛋️","✋ 📏 🛋️","📏 ➡️ 🚗","🚗 📦"],
-  "북소리가 난 학교 축제": ["🏫 🧒 🎭","🧒 🥁","🥁 💃 🕺","🎭 👏","🧒 🥁 🐢","🥁 👣","🥁 👟 💨","👫 🙇 👏"],
-  "우유가 쏟아졌어요": ["tray 🧒 milk","milk 💧 tray","🧻 ✋ tray","🧻 🗑️","🧑‍🏫 👀 tray","🤲 milk","milk tray","👫 🚰 🧼"],
-  "차례를 기다린 줄넘기": ["🏫 🧒 🪢","👫 💬 🪢","🧒 🪢 🤝","🧒 🪢 ↩️","👫 🪢 🏟️","🪢 🔄","👫 🔢 🪢","🔔 🪢 🏫"],
-  "책갈피를 만들었어요": ["🧒 ✂️ 🔖","📄 ✂️ ⭐","🔖 🎀","📖 🔖","🎀 📕","🎀 📖","📖 🔖 ✨","🧒 💭 🔖"],
-  "참새의 모래 목욕": ["🐦 ↘️ 🏖️","🐦 🪽","🏖️ 💨 🐦","🐦 ↗️ 🌳","🏖️ 🐾","🧒 👀 🐦","🧒 🖍️ 🐦","🖼️ 🐦 🪽"],
-  "버스에서 내리는 순서": ["🧒 🚌 🏪","🚌 🔊 🚏","🧒 👆 🔴","🚌 🚪 👣","🚌 🧒 💺","🚪 🎒 🧒","🧍 ⏳ 🚪","🚏 🏪"],
-  "추운 날 장갑을 챙겨요": ["🪟 ❄️","🧢 🧒 🧤","🧒 ❄️ ⚪","🏠 💧 🧤","🪟 🌲 ❄️","🏠 ⚪","🏠 🧤 🧤","🧒 🧤 ☀️"],
-  "가족과 빨래를 정리했어요": ["👨 🧺 👕","🧒 🤲 🧻","🧦 🧦","🧻 🧦 🗄️","🧻 📚","🧦 👀 🧦","🗄️ 🧦","👨 🧺 🧒"],
-  "운동회 날 물 마시기": ["🏟️ 🏃","🏃 💨 💧","🌳 🧒 🧴","🧒 🙌 🏃","🏟️ ☀️","🧒 🧻 💦","🏃 👋 🧒","👫 🏫"]
+const READING_SCENES = {
+  "사과가 굴러갔어요": [
+    "room kid:118:226 table:255:184 tray:245:170:.8 apple:235:151:.35 milk:279:141:.4",
+    "room table:135:154 tray:151:141:.8 apple:244:222:.58 motion:207:207:.7",
+    "room crouch:175:230 apple:235:208:.46 table:308:153",
+    "room kid:125:231 adult:295:232 apple:183:150:.55",
+    "room adult:169:215 bin:269:194 apple:241:158:.43",
+    "room adult:108:217 table:266:183 tray:252:170:.9 apple:249:149:.4",
+    "room kid:138:229 faucet:215:176:.9 drops:202:185:.45",
+    "room kid:189:226 table:294:181 apple:220:146:.46"
+  ],
+  "담장 너머로 간 공": [
+    "field kick:147:235 ball:217:205:.48 kid2:304:235",
+    "field wall:219:190:.85 ball:247:102:.48 motion:205:133:.65",
+    "field kid:128:231 adult:275:231",
+    "field wall:305:189:.75 adult:163:224 ball:216:153:.45",
+    "road wall:115:182:.96 car:287:220:.75",
+    "field kid:144:227 kid2:215:227 kid:284:227 wall:347:182:.55",
+    "field wall:355:193:.6 kick:113:234 ball:168:213:.42 kid2:231:234",
+    "field kick:140:230 ball:231:217:.4 kid2:303:230 motion:191:213:.5"
+  ],
+  "친구에게 준 생일 카드": [
+    "room kid2:117:229 table:258:179 cake:258:144:.85",
+    "room kid:117:225 table:252:180 card:235:155:.8 pen:262:143:.75",
+    "room kid:119:223 table:254:179 card:233:150:1.05 pen:258:141:.65",
+    "room kid:136:229 kid2:295:229 card:218:156:.75",
+    "room card:209:136:2.4 star:246:118:.66",
+    "room table:215:186 card:208:149:1.5 pen:240:125:1.05 star:229:139:.48",
+    "room table:211:178 card:211:147:1.45",
+    "room kid:111:235 card:171:148:.72 adult:257:235 kid2:325:235"
+  ],
+  "달팽이가 나온 아침": [
+    "rain leaf:212:207:1.55 snail:196:168:1.23",
+    "garden leaf:216:197:1.8 snail:193:155:1.4",
+    "garden leaf:216:208:1.65 snail:206:144:1.85",
+    "garden crouch:126:230 leaf:265:215:.83 snail:266:186:.8",
+    "garden leaf:211:194:1.75 motion:155:173:.55 snail:251:154:1.3",
+    "garden crouch:127:227 leaf:277:216:1.1 snail:272:185:.8",
+    "garden leaf:203:209:1.7 snail:271:171:-1.15",
+    "room kid:117:231 table:252:181 card:240:157:1.2 pen:266:148:.63 snail:237:151:.25"
+  ],
+  "기차 창밖의 풍경": [
+    "road train:237:185:1.15 adult:98:236:.95 kid:153:234:.8",
+    "field window:208:125:2.1 crops:210:193:1.55",
+    "road tunnel:285:153:1.05 train:197:193:.75",
+    "field tunnel:122:159:.83 train:234:205:.88 sun:330:63:.6",
+    "field crops:205:175:1.2 roadmark:218:200",
+    "night window:235:121:1.47 kid:151:225:.92 kid:267:166:.52",
+    "field mountain:279:137:1.4 train:165:213:.94",
+    "room window:210:86:.95 kid:142:232 adult:281:232"
+  ],
+  "우산 하나를 나누어 썼어요": [
+    "rain school:147:144:.88",
+    "rain umbrella:209:99:1.1 kid:219:232",
+    "rain umbrella:151:94:.85 kid:158:231 kid2:286:231",
+    "rain umbrella:205:99:1.12 kid:174:230 kid2:237:230",
+    "rain umbrella:142:98:.86 kid:156:231 kid2:277:231",
+    "rain puddle:228:231 kid:123:220:.87 kid2:307:224:.87 umbrella:145:95:.95",
+    "rain umbrella:203:96:1.08 kid:170:231 kid2:235:231",
+    "room umbrella:211:132:1.4 drops:215:228:.65"
+  ],
+  "소파 밑의 장난감": [
+    "room kid:135:225 couch:255:174 car:92:222:.34",
+    "room couch:210:156:1.45 car:243:205:.4",
+    "room kid:138:230 couch:293:181 ruler:201:161:.65",
+    "room couch:292:174 crouch:121:228 ruler:215:198:.68 car:231:214:.4",
+    "room couch:272:168:1.08 crouch:131:228",
+    "room couch:267:167 ruler:212:211:1.2 crouch:115:227",
+    "room couch:285:171 crouch:119:231 ruler:211:208:.76 car:260:219:.4",
+    "room kid:136:229 box:255:188:1.18 car:246:156:.55"
+  ],
+  "북소리가 난 학교 축제": [
+    "stage kid:204:215",
+    "stage kid:170:224 drum:233:179:.92",
+    "stage drum:202:187:.8 kick:108:228 kid2:305:227",
+    "stage kid:212:206:.9 clap:114:224:.75 clap:308:225:.75",
+    "stage kid:157:223 drum:233:183:1.16",
+    "stage drum:204:175:.65 kick:113:231 kick:303:231",
+    "stage drum:182:168:.72 kick:291:227 motion:274:208:.9",
+    "stage bow:126:222 bow:205:221 bow:287:222"
+  ],
+  "우유가 쏟아졌어요": [
+    "room kid:120:231 table:249:184 tray:243:172:.9 milk:248:142:.56",
+    "room table:218:181 tray:223:163:1.2 puddle:239:162:.42 milk:205:132:.62",
+    "room kid:121:228 table:254:180 tray:244:168:.87 cloth:218:160:.75",
+    "room kid:129:225 bin:238:185:1.05 cloth:204:153:.55",
+    "room adult:133:224 table:251:180 tray:244:162:.94",
+    "room kid:181:229 milk:218:143:.51",
+    "room table:212:184 tray:211:167:1.38 milk:210:135:.62",
+    "room kid:111:225 kid2:182:225 faucet:278:183:.94"
+  ],
+  "차례를 기다린 줄넘기": [
+    "field school:282:139:.8 kid:142:228 rope:159:168:.6",
+    "field kid:129:231 kid2:283:231 rope:218:155:.7",
+    "field kid:129:231 kid2:280:231 rope:207:161:.65",
+    "field kid:141:229 rope:212:158:.65 kid2:272:230",
+    "field rope:163:135 kick:163:212 kid2:301:231",
+    "field rope:216:132:1.13 kick:214:221",
+    "field kick:164:225 rope:165:138 kid2:302:231",
+    "field school:287:143:.89 kid:139:231 rope:151:172:.58"
+  ],
+  "책갈피를 만들었어요": [
+    "room kid:111:228 table:256:183 bookmark:229:146:.86 scissors:279:150:.75",
+    "room table:209:179 card:186:151:1.1 star:177:139:.37 scissors:237:147",
+    "room bookmark:212:136:2.05",
+    "room kid2:120:229 table:259:181 book:256:156:1.25 bookmark:277:131:.55",
+    "room book:217:155:2.05 bookmark:250:112:.8",
+    "room kid2:134:228 table:260:181 book:254:156:1.25 bookmark:255:126:.68",
+    "room table:218:185 book:214:149:1.7 bookmark:245:124:.69",
+    "room kid:130:228 table:249:182 bookmark:247:146:1.15"
+  ],
+  "참새의 모래 목욕": [
+    "sand bird:210:182:1.4",
+    "sand bird:216:170:1.55 motion:163:181:.63",
+    "sand bird:221:184:1.2 dust:180:187 dust:269:171:.76",
+    "garden tree:297:140:1.06 bird:217:112:1.15",
+    "sand tracks:208:195 bird:314:86:.6",
+    "sand crouch:110:230 bird:255:176:1.2",
+    "room kid:121:228 table:256:183 card:240:154:1.3 bird:239:148:.24 pen:269:138:.63",
+    "room card:216:135:2.7 bird:211:132:.68"
+  ],
+  "버스에서 내리는 순서": [
+    "road bus:222:178:1.08 stop:333:175:.75 kid:103:230:.79",
+    "road bus:194:192:1.02 stop:318:175:1.02",
+    "room kid:132:232 button:254:119:1.05",
+    "road bus:186:177:1.18 kid:267:234:.78",
+    "room window:219:91:1.25 table:212:206:.83 crouch:212:222:.84",
+    "road bus:200:171:.99 kid:278:232:.76 box:299:192:.4",
+    "road bus:196:179:1.05 adult:273:231:.85 kid:333:232:.72",
+    "road stop:127:178 school:264:144:.8"
+  ],
+  "추운 날 장갑을 챙겨요": [
+    "snow window:208:121:1.75",
+    "room kid:208:235 hat:206:118:.88 glove:249:181:.47",
+    "snow crouch:159:225 snowball:259:200:.95",
+    "room table:214:174 glove:227:145:.85 drops:231:178:.52",
+    "snow window:184:117:1.4 tree:287:125:.66",
+    "snow school:242:146:.76 snowball:117:219:.7",
+    "room table:211:180 glove:177:149:.75 glove:247:149:.75",
+    "room kid:208:231 glove:162:175:.43 glove:251:175:.43"
+  ],
+  "가족과 빨래를 정리했어요": [
+    "room adult:134:226 basket:206:187:1.07 cloth:206:162:.7",
+    "room kid:114:230 table:248:182 cloth:239:151:1.3",
+    "room table:217:185 sock:176:148:1.25 sock:246:148:1.25",
+    "room kid:118:229 drawer:273:163:1.08 sock:208:144:.61 cloth:195:172:.59",
+    "room table:217:182 cloth:212:151 cloth:209:136:.83 cloth:206:123:.7",
+    "room kid:117:233 table:257:186 sock:226:150:.75 sock:274:150:.75",
+    "room drawer:218:156:1.18 sock:231:132:.61",
+    "room adult:116:230 kid:297:230 basket:214:177:1.18"
+  ],
+  "운동회 날 물 마시기": [
+    "track kick:188:230 kick:295:224:.8",
+    "track kick:214:227 drops:264:151:.45",
+    "field tree:241:135:1.22 crouch:185:225 bottle:218:171:.68",
+    "track kid:97:230 clap:152:227:.84 kick:298:215:.74",
+    "track sun:297:61:1.25",
+    "track kid:208:233 cloth:230:129:.66 drops:246:150:.38",
+    "track clap:101:225:.97 kick:291:223:.9",
+    "field school:256:133:.8 kid:133:230:.81 kid2:197:229:.81"
+  ]
 };
-function pictureForSentence(reading, index){
-  const sentence = reading.sents[index];
-  const preset = SENTENCE_PICTURES[reading.title]?.[index];
-  if(preset) return preset.split(' ');
-  return [...new Set(reading.words.filter(word=>sentence.includes(word.w)).map(word=>word.a[0]))].slice(0,3);
+const SCENE_PROPS = {
+  "table": "<rect x=\"-80\" y=\"-9\" width=\"160\" height=\"17\" rx=\"5\" fill=\"#c48458\"/><path d=\"M-66 8v42M66 8v42\" stroke=\"#825447\" stroke-width=\"8\"/>",
+  "couch": "<rect x=\"-66\" y=\"-58\" width=\"132\" height=\"68\" rx=\"18\" fill=\"#c7a0df\"/><rect x=\"-78\" y=\"-26\" width=\"156\" height=\"48\" rx=\"13\" fill=\"#aa7bca\"/><path d=\"M-57 18v19m114-19v19M0-54v32\" fill=\"none\"/>",
+  "car": "<path d=\"M-57 6v-20l18-9 16-24h55l18 25 17 9V6z\" fill=\"#ee7565\"/><path d=\"M-22-40h47l14 18h-73z\" fill=\"#c3eaf5\"/><circle cx=\"-36\" cy=\"8\" r=\"11\" fill=\"#3a4458\"/><circle cx=\"43\" cy=\"8\" r=\"11\" fill=\"#3a4458\"/>",
+  "bus": "<rect x=\"-89\" y=\"-66\" width=\"178\" height=\"72\" rx=\"17\" fill=\"#f7c556\"/><path d=\"M-75-52h42v27h-42zm51 0h42v27h-42zm51 0h46v27H27z\" fill=\"#d9f4ff\"/><circle cx=\"-52\" cy=\"7\" r=\"13\" fill=\"#3a4458\"/><circle cx=\"56\" cy=\"7\" r=\"13\" fill=\"#3a4458\"/>",
+  "train": "<rect x=\"-107\" y=\"-57\" width=\"214\" height=\"62\" rx=\"17\" fill=\"#68a1d5\"/><path d=\"M-91-45h35v23h-35zm45 0h35v23h-35zm45 0h35v23H-1zm45 0h45v23H44z\" fill=\"#e0f5ff\"/><circle cx=\"-66\" cy=\"6\" r=\"10\" fill=\"#3a4458\"/><circle cx=\"67\" cy=\"6\" r=\"10\" fill=\"#3a4458\"/>",
+  "tunnel": "<path d=\"M-105 56v-61a105 105 0 0 1 210 0v61z\" fill=\"#8b98a3\"/><path d=\"M-77 57v-58a77 77 0 0 1 154 0v58z\" fill=\"#29384b\"/>",
+  "wall": "<rect x=\"-50\" y=\"-63\" width=\"100\" height=\"105\" rx=\"4\" fill=\"#cb806c\"/><path d=\"M-50-38H50M-50-12H50M-50 14H50M0-63v25m-24 0v26m48-26v26M0-12v26m-24 0v28m48-28v28\" fill=\"none\" stroke=\"#f4cfb5\"/>",
+  "card": "<rect x=\"-33\" y=\"-25\" width=\"66\" height=\"48\" rx=\"5\" fill=\"#fff1d1\"/><path d=\"M-22 14L-5-5l12 11 11-18\" fill=\"none\" stroke=\"#cf7794\"/><circle cx=\"-7\" cy=\"-10\" r=\"4\" fill=\"#e28aab\"/>",
+  "cake": "<rect x=\"-32\" y=\"-10\" width=\"64\" height=\"34\" rx=\"8\" fill=\"#f6adbd\"/><path d=\"M-32 0q8 10 16 0 8 10 16 0 8 10 16 0 8 10 16 0\" fill=\"none\"/><path d=\"M0-11v-18\" stroke=\"#7299db\" stroke-width=\"6\"/><path d=\"M0-43q11 11 0 14-11-3 0-14\" fill=\"#fac563\"/>",
+  "pen": "<path d=\"M-34 21l10-16 46-31 9 12-46 31z\" fill=\"#f48e81\"/><path d=\"M-34 21l14-4-5-7z\" fill=\"#463a46\"/>",
+  "leaf": "<path d=\"M-68 21Q-50-50 66-27 54 42-68 21z\" fill=\"#7db868\"/><path d=\"M-65 21L48-21m-74 29-8-20M4-3l12 15\" fill=\"none\" stroke=\"#50885b\"/>",
+  "snail": "<path d=\"M-53 20Q-63 7-40 4h44l11-23 12 4 9 23q18 1 17 14z\" fill=\"#dfbd7b\"/><circle cx=\"-15\" cy=\"-11\" r=\"27\" fill=\"#df9161\"/><path d=\"M-16-7q-12-10 2-15 16-3 15 9-1 14-22 11M15-17l-7-20m19 20 7-21\" fill=\"none\"/><circle cx=\"8\" cy=\"-37\" r=\"3\" fill=\"#493f47\"/><circle cx=\"34\" cy=\"-38\" r=\"3\" fill=\"#493f47\"/>",
+  "bird": "<path d=\"M-20-1l-30 9 21 11 25-8\" fill=\"#8e7056\"/><ellipse cx=\"0\" cy=\"7\" rx=\"32\" ry=\"21\" fill=\"#c59163\"/><circle cx=\"22\" cy=\"-12\" r=\"18\" fill=\"#ad7754\"/><path d=\"M38-15l14 7-16 4\" fill=\"#f9c456\"/><path d=\"M-21 5q26-23 39-2-18 22-39 2\" fill=\"#8e634b\"/><circle cx=\"26\" cy=\"-16\" r=\"3\" fill=\"#443746\"/><path d=\"M0 26v9m13-9v9\" fill=\"none\"/>",
+  "umbrella": "<path d=\"M-82 2Q-67-67 0-72 67-67 82 2q-22-14-41 0Q20-15 0 2q-20-17-41 0-19-14-41 0z\" fill=\"#e99cae\"/><path d=\"M0-71Q-33-50-41 2M0-71Q33-50 41 2M0 2v62q0 16-14 16-11 0-11-11\" fill=\"none\"/>",
+  "tree": "<path d=\"M-13 82l8-66h17l10 66z\" fill=\"#ba865e\"/><path d=\"M-58 19q-24-41 12-58 4-37 43-33 41-10 49 25 43 10 30 48-5 32-40 31h-68z\" fill=\"#86b77b\"/>",
+  "ruler": "<rect x=\"-63\" y=\"-9\" width=\"126\" height=\"18\" rx=\"4\" fill=\"#f6ca68\"/><path d=\"M-47-9v10m15-10v6m15-6v10m15-10v6m15-6v10m15-10v6m15-6v10\" fill=\"none\"/>",
+  "drum": "<path d=\"M-42-12v44q42 21 84 0v-44\" fill=\"#df8272\"/><ellipse cx=\"0\" cy=\"-12\" rx=\"42\" ry=\"13\" fill=\"#f7e1ad\"/><path d=\"M-35 0l18 34L0 2l17 33L35 0\" fill=\"none\" stroke=\"#ffe6b0\"/>",
+  "cloth": "<path d=\"M-31-13l59-9 12 40-61 11z\" fill=\"#cce6ee\"/><path d=\"M-19-8l52-8m-50 17 51-9\" stroke=\"#94bdcd\"/>",
+  "bin": "<path d=\"M-25-20l6 59h38l6-59z\" fill=\"#8bacaa\"/><path d=\"M-29-22h58M-10-22v-7h20v7\" fill=\"none\"/>",
+  "rope": "<path d=\"M-57 14Q-77-69 0-72q77 3 57 86\" stroke=\"#d48268\" stroke-width=\"5\" fill=\"none\"/><path d=\"M-57 14l2 13m112-13-2 13\" stroke=\"#597f75\" stroke-width=\"8\"/>",
+  "bookmark": "<path d=\"M-12-36h24v73L0 29l-12 8z\" fill=\"#f19a9c\"/><path d=\"M0-37q18-18 23-4-5 13-23 4zM0-37q-18-18-23-4 5 13 23 4z\" fill=\"#cc79a1\"/><circle cy=\"-25\" r=\"3\" fill=\"#f6e2bc\"/>",
+  "window": "<rect x=\"-70\" y=\"-62\" width=\"140\" height=\"112\" rx=\"8\" fill=\"#c5e7f4\"/><path d=\"M0-61V50M-69-6H69\" stroke=\"#f8f2de\" stroke-width=\"8\"/>",
+  "glove": "<path d=\"M-19 18l-17-21q-8-13 2-17 7-3 16 10v-26q0-11 9-11 8 0 8 8 5-10 13-5 4 3 4 10 14-6 15 7v41l-10 13h-34z\" fill=\"#d99cd0\"/><path d=\"M-14 27h39v14h-39z\" fill=\"#a96da8\"/>",
+  "sock": "<path d=\"M-15-40h31v48q0 14-19 17h-27q-16-3-15-14 1-11 17-12h13z\" fill=\"#e89b68\"/><path d=\"M-14-33h29m-29 9h29\" stroke=\"#fce8be\" stroke-width=\"5\"/>",
+  "drawer": "<rect x=\"-50\" y=\"-56\" width=\"100\" height=\"102\" rx=\"8\" fill=\"#bd8a69\"/><path d=\"M-49-21h98m-98 32h98M-9-37H9M-9-5H9M-9 28H9\" fill=\"none\" stroke=\"#775a4b\"/>",
+  "bottle": "<path d=\"M-14-30h28v13l8 9v40q0 6-6 6h-32q-6 0-6-6V-8l8-9z\" fill=\"#a7dce8\"/><path d=\"M-15-31h30v10h-30z\" fill=\"#678fc3\"/><path d=\"M-19 1h38v20h-38z\" fill=\"#eff9ec\"/>",
+  "box": "<path d=\"M-48-17h96l-8 54h-80z\" fill=\"#dcb380\"/><path d=\"M-48-17l17-18h62l17 18z\" fill=\"#f2d4a4\"/>",
+  "button": "<rect x=\"-21\" y=\"-30\" width=\"42\" height=\"60\" rx=\"9\" fill=\"#a7b4bf\"/><circle cy=\"-3\" r=\"12\" fill=\"#e46b65\"/>",
+  "faucet": "<path d=\"M-43 24h86v16h-86z\" fill=\"#a7d7e5\"/><path d=\"M-19 25v-38q0-18 19-18h20v9H3q-11 0-11 11v5h26\" fill=\"none\" stroke=\"#7e9dac\" stroke-width=\"7\"/><path d=\"M18-2v22\" fill=\"none\" stroke=\"#54aadc\" stroke-width=\"3\"/>",
+  "hat": "<path d=\"M-33 6q-5-35 26-40 34-6 40 28l25 7q13 8-10 13h-81z\" fill=\"#75a5cf\"/>",
+  "school": "<rect x=\"-90\" y=\"-66\" width=\"180\" height=\"118\" rx=\"3\" fill=\"#f0c791\"/><path d=\"M-103-65L0-116l103 51z\" fill=\"#df8b7c\"/><path d=\"M-68-40h34v33h-34zm102 0h34v33H34z\" fill=\"#c5e6ef\"/><path d=\"M-17 52V2h34v50z\" fill=\"#bf9377\"/>",
+  "stop": "<path d=\"M0-62v111\" stroke=\"#738d92\" stroke-width=\"7\"/><rect x=\"-25\" y=\"-70\" width=\"50\" height=\"32\" rx=\"6\" fill=\"#97bfd6\"/><path d=\"M-12-55h24\" stroke=\"#fff\" stroke-width=\"4\"/>",
+  "scissors": "<circle cx=\"-24\" cy=\"12\" r=\"12\" fill=\"#f09e91\"/><circle cx=\"-7\" cy=\"23\" r=\"11\" fill=\"#f09e91\"/><path d=\"M-12 10L36-26 2 17 36 2z\" fill=\"#acbec8\"/>"
+};
+
+const SCENE_BACKGROUNDS = {
+  room: '<rect width="420" height="260" fill="#fff0dc"/><rect y="183" width="420" height="77" fill="#f4d6ae"/><path d="M0 183h420" stroke="#e6bd95"/>',
+  garden: '<rect width="420" height="260" fill="#e3f4f3"/><path d="M0 181q105-82 218-7 107-56 202-8v94H0z" fill="#d3e7aa"/><path d="M0 214q155-35 420 0v46H0z" fill="#b5d593"/>',
+  field: '<rect width="420" height="260" fill="#e5f4fb"/><path d="M0 160q69-46 142 2 157-41 278 4v94H0z" fill="#cee5a9"/><path d="M0 200q185-22 420 0v60H0z" fill="#b2d594"/>',
+  road: '<rect width="420" height="260" fill="#e6f3fa"/><rect y="153" width="420" height="107" fill="#c9d9d7"/><path d="M0 238h420" stroke="#f9edb4" stroke-width="4" stroke-dasharray="24 16"/>',
+  rain: '<rect width="420" height="260" fill="#dbe9f4"/><path d="M0 198h420v62H0z" fill="#c8d9e0"/><path d="M41 74l-6 16m48-55-6 16m35 68-6 16m79-91-6 16m92 64-6 16m28-95-6 16m90 20-6 16m-32 61-6 16" stroke="#8bb8d5" stroke-width="3" stroke-linecap="round"/>',
+  snow: '<rect width="420" height="260" fill="#dcecf8"/><path d="M0 188q100-22 225 3 125-29 195-2v71H0z" fill="#f6fcfd"/><path d="M39 62h8m-4-4v8m240 3h8m-4-4v8m56 30h8m-4-4v8m-171-65h8m-4-4v8" stroke="#fff" stroke-width="2.5"/>',
+  night: '<rect width="420" height="260" fill="#7388a4"/><path d="M0 187h420v73H0z" fill="#8796ac"/>',
+  stage: '<rect width="420" height="260" fill="#f6e9ef"/><rect y="187" width="420" height="73" fill="#edd1b5"/><path d="M0 0h44q17 89-18 186H0zm420 0h-44q-17 89 18 186h26z" fill="#c487ae"/><path d="M115 181h191l-35-132H150z" fill="#fff1ce" opacity=".7"/>',
+  sand: '<rect width="420" height="260" fill="#e4f3ef"/><path d="M0 177q135-38 420 2v81H0z" fill="#eccea2"/><path d="M35 225h10m36-31h7m240 20h8m-36-41h8" stroke="#d5b082" stroke-width="3" stroke-linecap="round"/>',
+  track: '<rect width="420" height="260" fill="#e6f3fb"/><path d="M0 145q186-38 420 2v59H0z" fill="#c4dda1"/><path d="M0 206l420-19v73H0z" fill="#da9e87"/><path d="M0 224l420-17M0 246l420-12" stroke="#fff4dc" stroke-width="3"/>'
+};
+const SCENE_DECOR = {
+  motion:'<path d="M-22-8q19-6 36-11m-36 23 25-7m-15 16 15-4" fill="none" stroke="#8eafbf" stroke-width="2.5"/>',
+  drops:'<path d="M-15-18q-13 19-6 24 11 9 14-4 1-7-8-20zm24-7q-10 15-5 20 9 7 12-3 1-6-7-17z" fill="#75bbdc" stroke="none"/>',
+  puddle:'<ellipse rx="54" ry="13" fill="#9dcde4" stroke="none"/><path d="M-28 2q14-6 35 0m8 2 16-1" stroke="#e3f5fc" fill="none"/>',
+  sun:'<circle r="24" fill="#f6ca66" stroke="none"/><path d="M0-39v-9m0 87v9M39 0h9m-87 0h-9M28-28l7-7m-63 63-7 7m63-7 7 7m-63-63-7-7" stroke="#eeba60"/>',
+  star:'<path d="M0-24l7 16 17 2-12 12 3 17L0 15l-15 8 3-17-12-12 17-2z" fill="#f3c95e"/>',
+  crops:'<path d="M-106 22q49-57 109-52 56-1 105 52z" fill="#d3b870" stroke="none"/><path d="M-86 19q40-38 82-44M-44 24Q-18-12 4-24m17 45Q22-11 12-23m62 44Q54-7 20-24" fill="none" stroke="#aa9e64"/>',
+  roadmark:'<path d="M-120 37Q-37 12 7-27Q-15 3-80 39z" fill="#ead5a8" stroke="none"/>',
+  mountain:'<path d="M-104 35L-31-69l30 41 30-52 85 115z" fill="#a5bac7" stroke="none"/><path d="M-50-42l19-27 18 25-13-5-11 8zm62-9 17-29 23 31-19-10z" fill="#f6f7ed" stroke="none"/>',
+  dust:'<path d="M-19 4q-14-11 4-15 4-14 17-6 11-7 18 6 12 0 10 12z" fill="#e6bc87" stroke="none"/>',
+  tracks:'<ellipse cx="-16" cy="3" rx="9" ry="4" fill="#c19362" stroke="none"/><ellipse cx="16" cy="-8" rx="9" ry="4" fill="#c19362" stroke="none"/>',
+  snowball:'<circle r="27" fill="#f9fcff" stroke="#b9d3e5"/>'
+};
+function scenePerson(pose){
+  const adult=pose==='adult', crouched=pose==='crouch', moving=pose==='kick', bowing=pose==='bow', clapping=pose==='clap';
+  const shirt=adult?'#729db5':pose==='kid2'?'#d5849b':'#82aba0';
+  const leg=crouched?'M-8-36l-14 17 22 13m6-30 20 13-13 18':moving?'M-8-36l-15 18-4 15m33-33 16 12 13-8':'M-8-34l-3 29m17-29 5 29';
+  const arms=clapping?'M-13-62l-14 3 23-13m19 10 15 3-22-13':crouched?'M-11-60l-13 17 34 8m5-25 17 9 10 7':'M-13-61l-13 20m39-20 17-12';
+  return '<g transform="translate(0 0) scale('+(adult?1.19:1)+')"><path d="'+leg+'" fill="none" stroke="#596879" stroke-width="8"/><path d="'+arms+'" fill="none" stroke="#d39978" stroke-width="7"/><path d="M-16-64q16-8 32 0l4 29h-40z" fill="'+shirt+'"/><g transform="'+(bowing?'translate(15 14) rotate(20)':crouched?'translate(9 4)':'')+'"><circle cy="-83" r="20" fill="#edba97"/><path d="M-19-84q-4-23 19-23 24 0 20 22-12-3-19-12-8 10-20 13z" fill="'+(adult?'#67564f':'#504044')+'"/><circle cx="-6" cy="-81" r="1.7" fill="#4a3d44" stroke="none"/><circle cx="8" cy="-81" r="1.7" fill="#4a3d44" stroke="none"/><path d="M-3-74q4 4 8 0" fill="none" stroke-width="1.5"/></g></g>';
+}
+function sceneDrawing(reading,index){
+  const plan=Object.hasOwn(READING_SCENES,reading.title)?READING_SCENES[reading.title][index]:null;
+  if(!plan)return '';
+  const [setting,...layers]=plan.split(' ');
+  const art=layers.map(layer=>{
+    const [name,x,y,scale=1]=layer.split(':');
+    const shape=SCENE_PROPS[name]||SCENE_DECOR[name]||
+      (Object.hasOwn(P,name)?'<g transform="translate(-50 -50)">'+P[name]+'</g>':scenePerson(name));
+    return '<g transform="translate('+x+' '+y+') scale('+scale+' '+Math.abs(scale)+')">'+shape+'</g>';
+  }).join('');
+  return '<svg viewBox="0 0 420 260" width="840" height="520" role="img" aria-label="'+esc(reading.sents[index])+'" xmlns="http://www.w3.org/2000/svg">'+SCENE_BACKGROUNDS[setting]+'<g stroke="#594b52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
 }
 function revealSentencePicture(){
   const reading=cur();
   const index=R.si;
-  const pictures=pictureForSentence(reading,index);
+  const drawing=sceneDrawing(reading,index);
   const next=()=>{R.si++;sent()};
-  if(!pictures.length){next();return}
+  if(!drawing){next();return}
   card('--c2',`<h2>그림으로 만나요</h2>
-    <div class="sentence-picture" role="img" aria-label="${esc(reading.sents[index])}">
-      ${pictures.map(p=>`<span>${pic(p)}</span>`).join('')}
-    </div>
+    <div class="sentence-picture">${drawing}</div>
     <p class="sentence-caption">${esc(reading.sents[index])}</p>
     <div class="row"><button class="go" id="next-sentence">${index+1<reading.sents.length?'다음 문장':'혼자 읽기'}</button></div>`);
   $('#next-sentence').onclick=next;
