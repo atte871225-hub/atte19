@@ -258,8 +258,14 @@ html[data-student-view] .classroom-share{display:none}
 .sentence-picture{max-width:700px;margin:16px auto 10px;border:2px solid #b9dfcd;border-radius:22px;overflow:hidden;background:#f8fbf7}
 .sentence-picture svg,.sentence-picture img{display:block;width:100%;height:auto}
 .sentence-caption{text-align:center;margin:12px auto;font-size:clamp(20px,3vw,28px);line-height:1.6}
-.sentence-picture .storybook-panel{position:relative;aspect-ratio:var(--sheet-width) / var(--sheet-height);overflow:hidden}
-.sentence-picture .storybook-panel img{position:absolute;display:block;width:200%;height:200%;max-width:none;left:var(--panel-left);top:var(--panel-top)}
+.storybook-panel{position:relative;aspect-ratio:var(--sheet-width) / var(--sheet-height);overflow:hidden}
+.storybook-panel img{position:absolute;display:block;width:200%;height:200%;max-width:none;left:var(--panel-left);top:var(--panel-top)}
+.order-art{display:block;flex:0 0 clamp(78px,20vw,148px);aspect-ratio:3/2;overflow:hidden;border-radius:9px;background:#f7efdf}
+.order-art>svg,.order-art>img{display:block;width:100%;height:100%;object-fit:cover}
+.order-art .storybook-panel{width:100%}
+.slot .order-art{flex-basis:clamp(65px,14vw,112px)}
+.order-number{flex:none;font-weight:700}
+@media(max-width:440px){.dc{padding:8px 10px;gap:8px}}
 </style>
 </head>
 <body>
@@ -1037,8 +1043,13 @@ function act(){
   }else if(k==='a2'){
     const L=T.order;const cards=R.ordList||(R.ordList=shuf(L.map((x,i)=>i)));
     const placed=i=>R.ord.includes(i);
-    card('--c4',`<h2>순서대로 놓기</h2>${ins('일이 일어난 순서대로 카드를 끌어다 놓으세요.')}<div class="slots">${L.map((x,i)=>`<div class="slot ${placed(i)?'f':''}" data-s="${i}">${i+1}. ${placed(i)?(sp?pic(x.p):'')+esc(x.t):''}</div>`).join('')}</div>
-    <div class="pool">${cards.filter(i=>!placed(i)).map(i=>`<div class="dc" data-i="${i}">${sp?pic(L[i].p):''}<span>${esc(L[i].t)}</span></div>`).join('')}</div>`);
+    const orderImages=L.map(entry=>{
+      const index=T.sents.findIndex(sentence=>sentence===entry.t||(entry.t.length===60&&sentence.startsWith(entry.t)));
+      return index<0?'':sceneDrawing(T,index);
+    });
+    const orderContents=i=>`${orderImages[i]?`<div class="order-art" aria-hidden="true">${orderImages[i]}</div>`:sp?pic(L[i].p):''}<span>${esc(L[i].t)}</span>`;
+    card('--c4',`<h2>순서대로 놓기</h2>${ins('일이 일어난 순서대로 카드를 끌어다 놓으세요.')}<div class="slots">${L.map((_,i)=>`<div class="slot ${placed(i)?'f':''}" data-s="${i}"><span class="order-number">${i+1}.</span>${placed(i)?orderContents(i):''}</div>`).join('')}</div>
+    <div class="pool">${cards.filter(i=>!placed(i)).map(i=>`<div class="dc" data-i="${i}">${orderContents(i)}</div>`).join('')}</div>`);
     document.querySelectorAll('.dc').forEach(c=>c.onpointerdown=ev=>{
       ev.preventDefault();const r=c.getBoundingClientRect();const fl=c.cloneNode(true);fl.classList.add('drag');fl.style.width=r.width+'px';
       const dx=ev.clientX-r.left,dy=ev.clientY-r.top;const mv=e=>{fl.style.left=(e.clientX-dx)+'px';fl.style.top=(e.clientY-dy)+'px';
